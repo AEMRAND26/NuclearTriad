@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The U.S. Nuclear Triad — Launch Sequences</title>
+<meta name="description" content="An animated explainer of the U.S. nuclear triad: submarine and silo launch sequences, bomber missions, hypersonics, strategy, the decision window and modernization.">
+<meta name="theme-color" content="#05080d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05080d;--panel:#0a1119;--panel2:#0e1823;--line:#1b2938;--text:#dbe3ec;--muted:#8295aa;--amber:#ffb24a;--cyan:#69d2ff;--red:#ff5b4f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Saira Condensed',sans-serif;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:.01em}
+h1{font-size:clamp(52px,8.4vw,112px);font-weight:800}
+h2{font-size:clamp(38px,5.4vw,68px);font-weight:800}
+.eyebrow{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--amber)}
+.grid-bg{background-image:linear-gradient(rgba(105,210,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(105,210,255,.035) 1px,transparent 1px);background-size:40px 40px}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 72% 45%,rgba(30,80,130,.35),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:84px}
+.lede{font-size:19px;color:#b7c5d4;max-width:560px;margin:26px 0 30px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta{font:500 13px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:14px 18px;border:1px solid var(--line);background:var(--panel);border-radius:4px;transition:border-color .2s,background .2s}
+.cta:hover{border-color:var(--amber);background:var(--panel2)}
+.cta.primary{background:var(--amber);color:#1a1004;border-color:var(--amber);font-weight:600}
+.cta.primary:hover{background:#ffc472}
+.triad{width:100%;height:auto;max-width:520px;justify-self:center}
+.triad .node{cursor:pointer}
+.triad .node circle.ring{fill:#08111a;stroke:#2a4058;stroke-width:1.5;transition:stroke .2s}
+.triad .node:hover circle.ring{stroke:var(--amber)}
+.triad .pulse{fill:none;stroke:var(--amber);opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 3.6s ease-out infinite}
+.triad .node:nth-of-type(2) .pulse{animation-delay:1.2s}
+.triad .node:nth-of-type(3) .pulse{animation-delay:2.4s}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.triad .dash{animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-160}}
+.triad text{font-family:'IBM Plex Mono',monospace;fill:var(--muted);font-size:11px;letter-spacing:.12em;text-anchor:middle}
+.triad text.big{font-family:'Saira Condensed',sans-serif;font-weight:800;font-size:30px;fill:var(--text);letter-spacing:.04em}
+.triad text.ctr{fill:var(--amber);font-size:11px;letter-spacing:.3em}
+
+/* nav */
+.toc{position:sticky;top:0;z-index:10;background:rgba(5,8,13,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.toc a{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:16px 14px;white-space:nowrap;border-bottom:2px solid transparent}
+.toc a:hover,.toc a.on{color:var(--text);border-bottom-color:var(--amber)}
+.toc .brand{color:var(--amber);margin-right:auto;padding-left:0}
+
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:40px}
+.sec-head p{color:#b3c1d0;margin:0;font-size:17px}
+@media (max-width:900px){.hero .wrap,.sec-head{grid-template-columns:1fr}.triad{max-width:400px}}
+
+/* player */
+.player{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+@media (max-width:980px){.player{grid-template-columns:1fr}}
+.screen{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+.screen canvas{display:block;width:100%;aspect-ratio:1000/560;height:auto}
+.corner{position:absolute;width:14px;height:14px;border-color:rgba(255,178,74,.55);border-style:solid;pointer-events:none}
+.corner.a{top:8px;left:8px;border-width:1px 0 0 1px}.corner.b{top:8px;right:8px;border-width:1px 1px 0 0}
+.corner.c{bottom:8px;left:8px;border-width:0 0 1px 1px}.corner.d{bottom:8px;right:8px;border-width:0 1px 1px 0}
+.hud{position:absolute;font:500 10.5px/1.35 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(214,230,246,.62);pointer-events:none;text-shadow:0 1px 3px #000}
+.hud b{display:block;font-weight:600;color:var(--amber);font-size:14px;letter-spacing:.08em;margin-top:3px}
+.hud.tl{top:18px;left:24px}.hud.tr{top:18px;right:24px;text-align:right}.hud.bl{bottom:16px;left:24px;color:rgba(214,230,246,.38)}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,178,74,.95);color:#1a1004;border:0;border-radius:4px;padding:16px 22px;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 6px rgba(255,178,74,.15);transition:opacity .25s,transform .25s}
+.bigplay:hover{background:#ffc472}
+.bigplay.hide{opacity:0;pointer-events:none;transform:translate(-50%,-44%)}
+.bar{display:flex;align-items:center;gap:8px;margin-top:12px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:9px 12px;border-radius:4px;cursor:pointer;min-width:40px;transition:border-color .15s}
+.btn:hover{border-color:var(--amber)}
+.btn.on{border-color:var(--amber);color:var(--amber)}
+.btn.play{min-width:86px}
+.scrub{flex:1;position:relative;height:30px;margin:0 6px}
+.track{position:absolute;left:0;right:0;top:13px;height:4px;background:#16222f;border-radius:2px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ff8a3d)}
+.knob{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,178,74,.2);pointer-events:none}
+.ticks span{position:absolute;top:9px;width:1px;height:12px;background:#3a5068;pointer-events:none}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.speeds{display:flex;gap:4px}
+.speeds .btn{min-width:0;padding:9px 9px}
+.caption{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:16px 20px;min-height:128px}
+.cap-step{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.cap-title{font-size:30px;font-weight:700;margin:8px 0 6px;color:#fff}
+.cap-text{margin:0;color:#b8c6d5;font-size:15.5px;max-width:760px}
+.phases{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px}
+.phases h4{margin:6px 10px 10px;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.phases ol{list-style:none;margin:0;padding:0}
+.phases button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;width:100%;padding:9px 10px;border-radius:4px;cursor:pointer;border-left:2px solid transparent;font-size:14px;color:#9fb0c2}
+.phases button:hover{background:#0f1a26;color:var(--text)}
+.phases .n{font:500 11px/1 'IBM Plex Mono',monospace;color:#4f6378}
+.phases .tm{font:400 10.5px/1 'IBM Plex Mono',monospace;color:#4f6378}
+.phases li.done button{color:#6f8296}
+.phases li.done .n{color:var(--amber);opacity:.6}
+.phases li.active button{background:#122131;border-left-color:var(--amber);color:#fff}
+.phases li.active .n{color:var(--amber)}
+.phases li.sub button{padding-left:20px}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:28px}
+@media (max-width:700px){.facts{grid-template-columns:repeat(2,1fr)}}
+.fact{background:var(--panel);padding:18px 20px}
+.fact .k{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.fact .v{font:700 25px/1.1 'Saira Condensed',sans-serif;text-transform:uppercase;margin-top:8px;color:#fff}
+.fact .s{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* air */
+.air-scene{position:relative;height:240px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:linear-gradient(#030712,#0a1830 60%,#1d3554)}
+.air-scene .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 32% 60%,#fff6,transparent),radial-gradient(1px 1px at 56% 30%,#fff9,transparent),radial-gradient(1px 1px at 78% 18%,#fff7,transparent),radial-gradient(1px 1px at 88% 52%,#fff5,transparent),radial-gradient(1px 1px at 22% 44%,#fff5,transparent),radial-gradient(1px 1px at 66% 70%,#fff4,transparent)}
+.air-scene .ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#0c1a24,#060c12)}
+.air-scene .ground::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px;background:radial-gradient(ellipse 30% 100% at 20% 100%,#0c1a24 60%,transparent 62%),radial-gradient(ellipse 25% 100% at 62% 100%,#0c1a24 60%,transparent 62%),radial-gradient(ellipse 30% 100% at 95% 100%,#0c1a24 60%,transparent 62%)}
+.plane{position:absolute;top:70px;left:0;width:150px;animation:fly 14s linear infinite}
+.plane svg{width:150px;display:block;filter:drop-shadow(0 0 12px rgba(105,210,255,.15))}
+.plane::before{content:"";position:absolute;right:120px;top:22px;width:420px;height:2px;background:linear-gradient(90deg,transparent,rgba(220,235,255,.35));border-radius:2px}
+@keyframes fly{from{transform:translateX(-200px) translateY(10px)}to{transform:translateX(calc(100vw + 50px)) translateY(-16px)}}
+.air-label{position:absolute;left:24px;top:20px;font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(214,230,246,.6);text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+@media (max-width:800px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.card h3{font-size:28px;font-weight:700}
+.card .tag{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+.card p{margin:10px 0 0;color:#a9b8c8;font-size:15px}
+
+/* compare */
+.tbl{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl thead th{font:700 26px/1 'Saira Condensed',sans-serif;text-transform:uppercase;background:var(--panel2)}
+.tbl thead th span{display:block;font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--amber);margin-bottom:8px}
+.tbl tbody th{font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;width:150px;background:var(--panel)}
+.tbl td{background:var(--panel);color:#c4d0dc}
+.tbl-wrap{overflow-x:auto}
+footer{padding:48px 0 70px;color:var(--muted);font-size:14px}
+footer p{max-width:820px;margin:0 0 10px}
+.md{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+@media (max-width:980px){.md{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font:500 12px/1 'IBM Plex Mono',monospace;cursor:pointer;user-select:none;transition:opacity .2s,border-color .2s}
+.chip:hover{border-color:var(--c)}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.chip.off{opacity:.4}.chip.off .dot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
+.md-log li button{cursor:default;grid-template-columns:26px 1fr auto;font-size:13.5px}
+.cards.five{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:28px}
+.cards.five h3{font-size:25px}
+
+.comms{position:absolute;left:24px;bottom:38px;max-width:64%;display:flex;flex-direction:column;gap:5px;pointer-events:none;z-index:2}
+.comms div{font:500 12px/1.35 'IBM Plex Mono',monospace;color:#eef3f8;background:rgba(2,6,10,.7);border-left:2px solid #7ee0a1;padding:6px 10px;border-radius:2px;animation:cin .25s ease-out}
+.comms.top{top:110px;bottom:auto}
+.comms.out{position:static;max-width:none;height:94px;justify-content:flex-end;margin-top:10px;overflow:hidden}
+.comms span{color:#7ee0a1;letter-spacing:.12em;font-size:10.5px;margin-right:6px}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}}
+.count{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%) scale(.82);font:800 clamp(48px,9vw,124px)/1 'Saira Condensed',sans-serif;color:var(--amber);text-shadow:0 0 30px rgba(255,178,74,.5),0 2px 0 #000;opacity:0;pointer-events:none;letter-spacing:.04em;transition:opacity .15s,transform .25s;white-space:nowrap;z-index:2}
+.count.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.count.go{color:#fff;font-size:clamp(26px,4.4vw,58px)}
+.count.red{color:var(--red);font-size:clamp(24px,4vw,52px);text-shadow:0 0 30px rgba(255,91,79,.65),0 2px 0 #000}
+.hud .tot{display:block;margin-top:9px}
+.hud .tot b{color:var(--red)}
+.blink{animation:blink .7s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.25}}
+.snd{white-space:nowrap}
+.snd.on{border-color:#7ee0a1;color:#7ee0a1}
+.toc .snd{margin-left:12px;align-self:center;padding:7px 11px;flex:none}
+.btabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btabs button{background:var(--panel);border:1px solid var(--line);color:#a9b8c8;font:500 12.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.04em;padding:11px 14px;border-radius:4px;cursor:pointer;text-align:left}
+.btabs button b{display:block;font:700 20px/1 'Saira Condensed',sans-serif;letter-spacing:.03em;color:var(--text);text-transform:uppercase;margin-bottom:4px}
+.btabs button:hover{border-color:#3a5068}
+.btabs button.on{border-color:var(--amber);background:#121c27}.btabs button.on b{color:var(--amber)}
+
+.tl-screen{background:#03070d}
+.tl-screen svg{display:block;width:100%;height:auto}
+.tl text{font-family:'IBM Plex Mono',monospace}
+.tl .lbl{font-size:10.5px;fill:#dbe3ec;opacity:0;transition:opacity .35s}
+.tl .lbl.on{opacity:1}
+.tl .dm{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tl .dm.on{opacity:1;transform:scale(1)}
+.tl-ticker{flex:1;font:500 12.5px/1.35 'IBM Plex Mono',monospace;color:#dbe3ec;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:9px 12px;min-height:38px}
+.tl-ticker b{color:var(--amber);margin-right:8px}
+.sent{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media (max-width:900px){.sent{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.panel h3{font-size:27px;font-weight:700;margin-bottom:6px}
+.panel .tagl{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--amber);text-transform:uppercase;margin-bottom:10px}
+.cbar{margin:16px 0}
+.cbar .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:500 12px/1.3 'IBM Plex Mono',monospace;color:#a9b8c8;margin-bottom:6px}
+.cbar .row b{color:#fff;font:700 22px/1 'Saira Condensed',sans-serif;white-space:nowrap}
+.cbar .trk{height:12px;background:#132030;border-radius:2px;overflow:hidden}
+.cbar .fl{height:100%;width:0;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.grid659{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;margin:14px 0 10px}
+.grid659 i{aspect-ratio:1;background:#16222f;border-radius:1px;transition:background .25s}
+.grid659 i.q{background:var(--amber)}.grid659 i.r{background:#4a6a8c}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 11px/1.3 'IBM Plex Mono',monospace;color:#a9b8c8;margin-bottom:12px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:var(--c);border-radius:1px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.qa>div{background:#0d1824;border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.qa .k{font:500 10.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.qa .v{font:700 30px/1.05 'Saira Condensed',sans-serif;color:var(--amber);margin:6px 0 2px}
+.qa .s{font-size:13px;color:#b8c6d5}
+.note{font-size:13.5px;color:#93a5b8;margin:0}
+.note b{color:#cdd8e3}
+.cards.four{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:20px}
+.card dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.card dt{font:500 10px/1.8 'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.card dd{margin:0;color:#dbe3ec}
+.closing{margin-top:28px;padding:24px 26px;border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--panel2);border-radius:4px;font-size:17px;color:#cdd8e3}
+.closing h3{font-size:30px;font-weight:800;margin-bottom:10px;color:#fff}
+.srcs{margin-top:24px;font-size:13px;color:var(--muted);columns:2;column-gap:28px}
+.srcs a{color:#8fb8d8}.srcs h4{column-span:all;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+@media (max-width:700px){.qa{grid-template-columns:1fr}.srcs{columns:1}}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.concept{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.concept h4{margin:0 0 8px;font:700 22px/1 'Saira Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.concept p{margin:0;font-size:14.5px;color:#a9b8c8}
+.posture{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:18px 20px}
+.pcard h3{font-size:28px;font-weight:800;margin-bottom:4px}
+.pcard .big{font:700 34px/1 'Saira Condensed',sans-serif;color:var(--c);margin:10px 0 2px}
+.pcard .bs{font:500 10.5px/1.4 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.pcard dl{margin:12px 0 0;display:grid;grid-template-columns:1fr;gap:8px;font-size:14px}
+.pcard dt{font:500 10px/1 'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.pcard dd{margin:3px 0 0;color:#cdd8e3}
+.subh{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--amber);text-transform:uppercase;margin:42px 0 4px}
+.history{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.history div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;padding:14px 16px;font-size:14px;color:#b8c6d5}
+.history b{display:block;font:700 20px/1 'Saira Condensed',sans-serif;color:#fff;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.plane,.triad .pulse,.triad .dash{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero grid-bg">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Strategic deterrence · animated explainer</div>
+      <h1>The U.S.<br>Nuclear Triad</h1>
+      <p class="lede">Three independent ways to deliver a nuclear weapon: missiles in submarines, missiles in silos, and long-range bombers. Each leg covers the others' weaknesses. Below, the two missile legs launch step by step, one from under the ocean and one from under the Great Plains.</p>
+      <div class="hero-ctas">
+        <a class="cta primary" href="#sea">▶ Submarine launch</a>
+        <a class="cta" href="#land">▶ Silo launch</a>
+        <a class="cta" href="#beyond">Hypersonics, LEO &amp; drones</a>
+      </div>
+    </div>
+    <svg class="triad" viewBox="0 0 520 500" role="img" aria-label="Diagram of the nuclear triad: air, land and sea legs">
+      <path d="M260 78 L74 392 L446 392 Z" fill="none" stroke="#1d2f43" stroke-width="1.5"/>
+      <path class="dash" d="M260 78 L74 392 L446 392 Z" fill="none" stroke="#ffb24a" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 12"/>
+      <circle cx="260" cy="290" r="54" fill="none" stroke="#1d2f43" stroke-dasharray="2 5"/>
+      <circle cx="260" cy="290" r="30" fill="none" stroke="#1d2f43"/>
+      <text class="ctr" x="260" y="294">DETERRENCE</text>
+      <a class="node" href="#air"><g transform="translate(260 78)">
+        <circle class="pulse" r="44" stroke-width="1.5"/>
+        <circle class="ring" r="44"/>
+        <path d="M-26 6 L0 -10 L26 6 L18 6 L12 2 L6 6 L0 3 L-6 6 L-12 2 L-18 6 Z" fill="#dbe3ec"/>
+        <text class="big" y="-58" style="font-size:26px">AIR</text>
+      </g></a>
+      <a class="node" href="#land"><g transform="translate(74 392)">
+        <circle class="pulse" r="44" stroke-width="1.5"/>
+        <circle class="ring" r="44"/>
+        <path d="M-24 6 H24" stroke="#5b6f84" stroke-width="1.5"/>
+        <rect x="-8" y="-20" width="16" height="44" fill="none" stroke="#5b6f84" stroke-width="1.5"/>
+        <path d="M0 -26 L4 -18 L4 20 L-4 20 L-4 -18 Z" fill="#dbe3ec"/>
+        <text class="big" y="78" style="font-size:26px">LAND</text>
+        <text y="96">ICBM</text>
+      </g></a>
+      <a class="node" href="#sea"><g transform="translate(446 392)">
+        <circle class="pulse" r="44" stroke-width="1.5"/>
+        <circle class="ring" r="44"/>
+        <path d="M-26 -14 q6 -4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#69d2ff" stroke-width="1.5"/>
+        <path d="M-30 8 Q-30 0 -22 0 L18 0 Q28 0 31 4 Q28 8 18 8 Z" fill="#dbe3ec"/>
+        <rect x="-14" y="-7" width="9" height="8" rx="1.5" fill="#dbe3ec"/>
+        <text class="big" y="78" style="font-size:26px">SEA</text>
+        <text y="96">SLBM</text>
+      </g></a>
+      <text x="260" y="22">BOMBERS</text>
+    </svg>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a class="brand" href="#">Nuclear Triad</a>
+    <a href="#sea">01 · Sea / SLBM</a>
+    <a href="#land">02 · Land / ICBM</a>
+    <a href="#air">03 · Air</a>
+    <a href="#beyond">04 · Hypersonics &amp; space</a>
+    <a href="#compare">Why three?</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#decision">Decision window</a>
+    <a href="#future">Conclusion</a>
+    <button class="btn snd" type="button">🔈 Tap for sound</button>
+  </div>
+</nav>
+
+<section id="sea" class="grid-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Leg 01 · Sea</div>
+        <h2>Submarine-launched<br>ballistic missile</h2>
+      </div>
+      <p>The <strong>most survivable</strong> leg. Ballistic-missile submarines (SSBNs) patrol hidden under the ocean for months at a time. Their missiles are <em>cold launched</em>: gas pressure pushes them out of the tube, and the rocket motor ignites only after the missile has left the water.</p>
+    </div>
+    <div class="player" data-scene="slbm"></div>
+    <div class="facts">
+      <div class="fact"><div class="k">Missile</div><div class="v">Trident II D5</div><div class="s">UGM-133A, 3 solid-fuel stages</div></div>
+      <div class="fact"><div class="k">Platform</div><div class="v">Ohio-class SSBN</div><div class="s">14 boats, Kings Bay GA &amp; Bangor WA</div></div>
+      <div class="fact"><div class="k">Tubes per boat</div><div class="v">20 active</div><div class="s">Built with 24, reduced under arms control</div></div>
+      <div class="fact"><div class="k">Range</div><div class="v">&gt; 4,000 nmi</div><div class="s">Per U.S. Navy fact sheet</div></div>
+      <div class="fact"><div class="k">Payload</div><div class="v">MIRV capable</div><div class="s">Multiple independently targeted reentry vehicles</div></div>
+      <div class="fact"><div class="k">Next</div><div class="v">Columbia class</div><div class="s">New SSBN with 16 tubes, replacing Ohio</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="land">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Leg 02 · Land</div>
+        <h2>Intercontinental<br>ballistic missile</h2>
+      </div>
+      <p>The <strong>most responsive</strong> leg. Hundreds of Minuteman III missiles sit on alert around the clock in hardened, widely dispersed silos across the northern Great Plains. They're <em>hot launched</em>: the first-stage motor ignites right inside the silo.</p>
+    </div>
+    <div class="player" data-scene="icbm"></div>
+    <div class="facts">
+      <div class="fact"><div class="k">Missile</div><div class="v">Minuteman III</div><div class="s">LGM-30G, 3 solid-fuel stages</div></div>
+      <div class="fact"><div class="k">Deployed</div><div class="v">~400 silos</div><div class="s">Spread across five states</div></div>
+      <div class="fact"><div class="k">Wings</div><div class="v">3 bases</div><div class="s">F.E. Warren WY · Malmstrom MT · Minot ND</div></div>
+      <div class="fact"><div class="k">Range</div><div class="v">6,000+ mi</div><div class="s">Per U.S. Air Force fact sheet</div></div>
+      <div class="fact"><div class="k">In service</div><div class="v">Since 1970</div><div class="s">Repeatedly life-extended</div></div>
+      <div class="fact"><div class="k">Next</div><div class="v">LGM-35A Sentinel</div><div class="s">Replacement ICBM in development</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="air" class="grid-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Leg 03 · Air</div>
+        <h2>Strategic<br>bombers</h2>
+      </div>
+      <p>The <strong>most flexible</strong> leg. Unlike a missile, a bomber can be launched as a show of resolve, redirected mid-flight, or recalled entirely. That makes it the leg used most often for visible signaling. Pick a bomber to fly its simulated strike mission.</p>
+    </div>
+    <div class="bomber"></div>
+    <div class="cards">
+      <div class="card"><div class="tag">Since 1961</div><h3>B-52H Stratofortress</h3><p>Long-range heavy bomber that carries nuclear-armed cruise missiles. Being re-engined and modernized to fly for decades more.</p></div>
+      <div class="card"><div class="tag">Stealth</div><h3>B-2A Spirit</h3><p>Flying-wing stealth bomber built to get through advanced air defenses and carry gravity bombs to the target.</p></div>
+      <div class="card"><div class="tag">Next generation</div><h3>B-21 Raider</h3><p>New stealth bomber now in flight testing and early production. It will replace the B-2 and eventually much of the older fleet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Leg 04 · Beyond the triad</div>
+        <h2>Hypersonics, space<br>&amp; drones</h2>
+      </div>
+      <p>The triad no longer operates alone. New <strong>hypersonic</strong> weapons fly low and maneuver to stay under radar. Constellations in <strong>low Earth orbit</strong> try to track them from above, and <strong>orbital data centers</strong> may one day fuse that data in space. <strong>UAVs</strong> and <strong>UUVs</strong> push sensing into the air and the deep ocean. Toggle each layer below.</p>
+    </div>
+    <div class="md">
+      <div>
+        <div class="screen"><canvas role="img" aria-label="Animated side view of Earth comparing a ballistic missile and a hypersonic glide vehicle, with low-orbit tracking satellites, an orbital data center, a drone aircraft and an undersea drone"></canvas>
+          <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+          <div class="hud tl">Multi-domain picture<b class="md-clock">T+00.0s</b></div><div class="comms"></div>
+        </div>
+        <div class="chips">
+          <label class="chip" style="--c:#ff5b4f"><input type="checkbox" value="hyp" checked><span class="dot"></span>Hypersonic vs ballistic</label>
+          <label class="chip" style="--c:#ffb24a"><input type="checkbox" value="leo" checked><span class="dot"></span>LEO satellites</label>
+          <label class="chip" style="--c:#69d2ff"><input type="checkbox" value="dc" checked><span class="dot"></span>Space data center</label>
+          <label class="chip" style="--c:#7ee0a1"><input type="checkbox" value="uav" checked><span class="dot"></span>UAVs</label>
+          <label class="chip" style="--c:#4aa8ff"><input type="checkbox" value="uuv" checked><span class="dot"></span>UUV</label>
+        </div>
+      </div>
+      <aside class="phases md-log"><h4>Event log · loops every 22s</h4><ol></ol></aside>
+    </div>
+    <div class="cards five">
+      <div class="card"><div class="tag">Fielding · conventional</div><h3>Hypersonic missiles</h3><p>A rocket boosts a glide vehicle to Mach 5+. The vehicle then skims the upper atmosphere and maneuvers, staying under ground-radar horizons far longer than a ballistic warhead. The Army's <strong>Dark Eagle</strong> (LRHW), with a reported 1,725-mile range, fielded its first battery at Joint Base Lewis-McChord in 2026. U.S. hypersonics are conventional, not part of the nuclear triad.</p></div>
+      <div class="card"><div class="tag">Launching</div><h3>LEO satellites</h3><p>The Space Development Agency's proliferated constellation pairs a <strong>Transport Layer</strong>, a mesh linked by laser crosslinks, with a <strong>Tracking Layer</strong> of infrared satellites that watch for missiles, including hypersonic gliders. Tranche 1 alone is 154 satellites: 126 transport and 28 tracking.</p></div>
+      <div class="card"><div class="tag">Emerging · commercial</div><h3>Space data centers</h3><p>Solar-powered computing in orbit could process sensor data where it's collected. Starcloud-1 flew an NVIDIA H100 GPU in Nov 2025, Axiom Space launched orbital data center nodes in Jan 2026, and Google's Project Suncatcher plans prototypes in 2027. Military use is still conceptual; the link shown here is illustrative.</p></div>
+      <div class="card"><div class="tag">Moving to fleet</div><h3>UUVs</h3><p>Extra-large uncrewed undersea vehicles patrol for long stretches with no crew. The Navy's Boeing <strong>Orca</strong> XLUUV is about 85 ft long and has a modular payload bay. The first was delivered in Dec 2023, and the May 2026 shipbuilding plan moved Orca into planned fleet acquisition.</p></div>
+      <div class="card"><div class="tag">Operational · in test</div><h3>UAVs</h3><p>Drones like the <strong>MQ-9 Reaper</strong> loiter for many hours as sensors and relays. Next come <strong>Collaborative Combat Aircraft</strong>: uncrewed jets (YFQ-42A, YFQ-44A) built to fly alongside crewed fighters, with prototypes flight testing since 2025.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The logic</div>
+        <h2>Why three legs?</h2>
+      </div>
+      <p>No adversary could disable all three at once. Silos give a large, always-ready force that would take a huge attack to destroy. Submarines stay hidden. Bombers can be dialed up or down. Lose one, and the other two still guarantee a response. That guarantee is the whole point of deterrence.</p>
+    </div>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th></th><th><span>Leg 01</span>Sea</th><th><span>Leg 02</span>Land</th><th><span>Leg 03</span>Air</th></tr></thead>
+      <tbody>
+        <tr><th>Core strength</th><td>Survivability: hard to find at sea</td><td>Responsiveness: on alert 24/7, launch in minutes</td><td>Flexibility: visible, recallable, re-targetable</td></tr>
+        <tr><th>Launch method</th><td>Cold launch: gas ejection from a submerged tube</td><td>Hot launch: first stage ignites inside the silo</td><td>Takeoff from airbase; cruise missiles or gravity bombs</td></tr>
+        <tr><th>Weakness</th><td>Communication with a submerged boat is limited</td><td>Fixed, known locations</td><td>Slowest; must survive air defenses</td></tr>
+        <tr><th>Today</th><td>Trident II D5 on Ohio-class SSBNs</td><td>Minuteman III</td><td>B-52H, B-2A</td></tr>
+        <tr><th>Replacement</th><td>Columbia-class SSBN</td><td>LGM-35A Sentinel</td><td>B-21 Raider</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Strategy · first strike vs. second strike</div>
+        <h2>Why a first strike<br>can't disarm a triad</h2>
+      </div>
+      <p>A <strong>first strike</strong> tries to destroy an opponent's nuclear forces before they can be used. A <strong>decapitation strike</strong> tries to kill or cut off the leaders who would order a response. Both rest on the same gamble: that nothing survives to retaliate. The triad exists to make that gamble fail. The simulation below is deliberately abstract. Side A and Side B are not real countries, and no real targets are shown.</p>
+    </div>
+    <div class="ssim"></div>
+
+    <div class="concepts">
+      <div class="concept"><h4>Second-strike capability</h4><p>Forces that can survive an attack and still respond. Submarines hidden at sea are the purest form, which is why every major nuclear power is investing in them.</p></div>
+      <div class="concept"><h4>Counterforce vs. countervalue</h4><p>Counterforce targets the enemy's military and nuclear forces; countervalue targets what a society values. Counterforce capability can look like preparation for a first strike, which feeds arms races.</p></div>
+      <div class="concept"><h4>Why decapitation is destabilizing</h4><p>If leaders fear being killed in minutes, they pre-delegate authority, adopt hair-trigger postures, or write automatic-launch rules. Each makes accidental or unauthorized war more likely.</p></div>
+      <div class="concept"><h4>"Use it or lose it"</h4><p>Vulnerable forces, like fixed silos, create pressure to launch early in a crisis. Survivable forces relieve that pressure and buy leaders time, which is the core of <em>crisis stability</em>.</p></div>
+    </div>
+
+    <div class="subh">Posture by country · doctrine level, 2026</div>
+    <div class="posture">
+      <div class="pcard" style="--c:#ff7a62"><h3>Russia</h3><div class="big">~1,796</div><div class="bs">deployed warheads · ~4,400 stockpile (FAS, 2026)</div>
+        <dl><dt>Forces</dt><dd>A full triad: about 324 ICBMs (silo and road-mobile), 13 missile submarines and 60 strategic bombers.</dd>
+        <dt>Doctrine</dt><dd>Reserves the right to use nuclear weapons first; a 2024 update broadened the conditions. New START expired in Feb 2026, though Moscow says it will stay within its central limits as long as the U.S. does.</dd>
+        <dt>First-strike stability</dt><dd>Mobile missiles and submarines at sea make a disarming strike against Russia infeasible, so mutual vulnerability holds.</dd></dl></div>
+      <div class="pcard" style="--c:#ffb24a"><h3>China</h3><div class="big">~620</div><div class="bs">warheads, growing · Pentagon projects 1,000+ by 2030</div>
+        <dl><dt>Forces</dt><dd>Hundreds of new ICBM silos (100+ reportedly loaded), road-mobile missiles, ballistic-missile submarines and a nuclear-capable bomber force: an emerging triad.</dd>
+        <dt>Doctrine</dt><dd>Declares a no-first-use policy and a "self-defense" nuclear strategy. U.S. officials assess it is moving toward keeping more forces on higher alert.</dd>
+        <dt>First-strike stability</dt><dd>The buildup is aimed at guaranteeing a second strike. As survivability grows, any disarming first strike against China becomes even less plausible.</dd></dl></div>
+      <div class="pcard" style="--c:#b07cff"><h3>North Korea</h3><div class="big">~50</div><div class="bs">assembled warheads (est.) · fissile material for up to ~90</div>
+        <dl><dt>Forces</dt><dd>Road-mobile and solid-fuel missiles, including ICBMs the U.S. says can reach the entire homeland. No air leg; sea-based capability is developing.</dd>
+        <dt>Doctrine</dt><dd>A 2022 law allows preemptive nuclear use, including if leadership or command and control is threatened. South Korean intelligence reported in 2026 that "automatic" launch had been codified.</dd>
+        <dt>First-strike stability</dt><dd>Small, mobile and hidden, so it's hard to locate everything. Automatic-launch rules make decapitation especially dangerous: an attempt could trigger the very launch it aims to prevent.</dd></dl></div>
+      <div class="pcard" style="--c:#69d2ff"><h3>United States</h3><div class="big">~1,770</div><div class="bs">deployed warheads (FAS, 2026)</div>
+        <dl><dt>Forces</dt><dd>The triad shown on this page: Minuteman III, Trident II on Ohio-class submarines, B-52H and B-2A bombers.</dd>
+        <dt>Doctrine</dt><dd>No no-first-use pledge. The President has sole launch authority and keeps the option to launch promptly on warning of an attack.</dd>
+        <dt>First-strike stability</dt><dd>Submarines and alert bombers guarantee retaliation, which is why some experts argue the U.S. could afford more decision time (next section).</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section id="decision" class="grid-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The decision window</div>
+        <h2>Thirty minutes<br>to decide</h2>
+      </div>
+      <p>An ICBM takes roughly <strong>30 minutes</strong> between Russia and the United States, and a submarine missile fired from closer in can take less. Inside that window, warning must be detected, confirmed and briefed before a President decides. Analysts estimate that leaves <strong>less than 10 minutes</strong> for the decision itself. Run three scenarios to see how the clock works and why it worries people.</p>
+    </div>
+    <div class="dwin"></div>
+    <div class="history">
+      <div><b>1979 · NORAD</b>A training tape simulating a massive Soviet attack was loaded into live warning computers. Bombers were readied before officials realized no missiles were coming.</div>
+      <div><b>1983 · Soviet Union</b>A satellite reported five U.S. missile launches. The duty officer, Stanislav Petrov, judged it a false alarm (it was sunlight on clouds) and didn't pass it up as an attack.</div>
+      <div><b>1995 · Russia</b>A Norwegian science rocket was briefly read as a possible U.S. attack, and President Yeltsin's nuclear briefcase was activated before it was identified.</div>
+    </div>
+  </div>
+</section>
+
+<section id="future" class="grid-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Conclusion · as of November 2026</div>
+        <h2>Rebuilding all<br>three legs at once</h2>
+      </div>
+      <p>For the first time since the 1980s, the U.S. is replacing every leg of the triad at the same time. Minuteman III has been on alert since 1970, the oldest Ohio-class submarines start retiring in 2027, and the bomber force relies on 19 B-2s and decades-old B-52s. All three replacements have to arrive before the old systems age out, so <strong>Columbia, Sentinel and the B-21 are on the critical path</strong>. Press play to run the modernization timeline.</p>
+    </div>
+
+    <div class="tlx">
+      <div class="screen tl-screen"><svg class="tl" viewBox="0 0 1000 592" role="img" aria-label="Animated timeline of Columbia, Sentinel, B-21 and space data center programs from 2024 to 2050"></svg>
+        <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+        <button class="bigplay">▶ Play timeline</button></div>
+      <div class="bar"><button class="btn play">▶ Play</button><button class="btn restart" title="Restart">↺</button><div class="tl-ticker">Press play. Hatched bars are estimates.</div><button class="btn snd" type="button">🔈 Tap for sound</button></div>
+    </div>
+
+    <div class="sent">
+      <div class="panel" id="sent-cost">
+        <div class="tagl">Focus · LGM-35A Sentinel</div>
+        <h3>What Sentinel costs</h3>
+        <div class="cbar"><div class="row"><span>Original program estimate (2020 baseline)</span><b data-n="77.7" data-p="$" data-s="B">$0B</b></div><div class="trk"><div class="fl" style="background:#4a6a8c" data-w="48.6"></div></div></div>
+        <div class="cbar"><div class="row"><span>After 2024 Nunn-McCurdy review (+81%)</span><b data-n="140.9" data-p="$" data-s="B">$0B</b></div><div class="trk"><div class="fl" style="background:linear-gradient(90deg,#ffb24a,#ff5b4f)" data-w="88"></div></div></div>
+        <div class="cbar"><div class="row"><span>Trajectory before the breach was declared</span><b data-n="160" data-p="~$" data-s="B">$0B</b></div><div class="trk"><div class="fl" style="background:#ff5b4f;opacity:.55" data-w="100"></div></div></div>
+        <div class="cbar"><div class="row"><span>Unit cost per missile, 2020 dollars</span><b>$118M → $162M</b></div><div class="trk"><div class="fl" style="background:#ffb24a" data-w="73"></div></div></div>
+        <p class="note">The Pentagon certified the program as essential and ordered a restructure, which now includes <b>building all-new silos</b> instead of reusing Minuteman III ones. The <b>$141B figure is being treated as a cap</b>. A new official cost estimate is tied to the Milestone B decision targeted for the end of 2026 and had not been published as of the latest reporting.</p>
+      </div>
+      <div class="panel" id="sent-prod">
+        <div class="tagl">Focus · LGM-35A Sentinel</div>
+        <h3>How long to build it</h3>
+        <div class="legend"><span style="--c:#ffb24a">First ¼ of order (~165)</span><span style="--c:#4a6a8c">Rest of order (494)</span></div>
+        <div class="grid659" aria-label="659 squares, one per Sentinel missile on order"></div>
+        <div class="qa">
+          <div><div class="k">First ¼ of production</div><div class="v">~2034–35</div><div class="s">≈ 7–8 years from now (estimate)</div></div>
+          <div><div class="k">Complete order · 659 missiles</div><div class="v">~2040–2050</div><div class="s">≈ 13–24 years from now (estimate)</div></div>
+        </div>
+        <p class="note"><b>The order:</b> 634 production missiles plus 25 for development testing (659 total). That supports 400 on alert; the extra 259 cover testing, surveillance and spares over the system's life. <b>How we estimated:</b> the original plan took 7 years from initial capability (2029) to all 400 deployed (2036). Applying that pace to today's target (initial capability in the early 2030s, no later than FY2033) puts the first quarter in the mid-2030s and full deployment around 2040. The Air Force's planning assumption that Minuteman III may have to serve until 2050 sets the outer bound. No official post-restructure production schedule has been released yet.</p>
+      </div>
+    </div>
+
+    <div class="cards four">
+      <div class="card"><div class="tag">Sea · replaces 14 Ohio-class boats</div><h3>Columbia-class SSBN</h3>
+        <dl><dt>Cost</dt><dd>~$130B to buy 12 boats; ~$10.4B average each; lead boat ~$15B+. Lifecycle estimates: $311B–$348B.</dd>
+        <dt>Timeline</dt><dd>Lead boat at least 18 months late. Delivery is projected between the end of 2028 (shipbuilder) and March 2029 (Navy budget), and it must start its first patrol by October 2030. Boats 3–12 are bought one per year, FY2026–FY2035.</dd>
+        <dt>Why update</dt><dd>Ohio-class boats begin retiring in 2027. Any slip risks a gap at sea, so the Navy is studying hull extensions as a hedge.</dd></dl></div>
+      <div class="card"><div class="tag">Land · replaces Minuteman III</div><h3>LGM-35A Sentinel</h3>
+        <dl><dt>Cost</dt><dd>$140.9B (up 81% from $77.7B), held as a cap pending a new estimate.</dd>
+        <dt>Timeline</dt><dd>Restructure and Milestone B by end of 2026; first flight test 2027; first silo launch FY2030; initial capability early 2030s (Senate bill: by FY2033).</dd>
+        <dt>Why update</dt><dd>Minuteman III was designed for a 10-year life in 1970. Delays may keep it on alert until 2050, with parts already scarce.</dd></dl></div>
+      <div class="card"><div class="tag">Air · replaces B-2, then B-1</div><h3>B-21 Raider</h3>
+        <dl><dt>Cost</dt><dd>~$550M per jet (2010 dollars) for the first 21. Congress added $4.5B to expand production 25%, and Northrop is adding $2.5B of its own.</dd>
+        <dt>Timeline</dt><dd>Low-rate production of 21 jets in 5 lots; first delivery to Ellsworth AFB in 2027. Program of record is at least 100 aircraft, possibly ~145.</dd>
+        <dt>Why update</dt><dd>Only 19 B-2s remain. The B-21 is the triad's one replacement currently reported on time and on budget.</dd></dl></div>
+      <div class="card"><div class="tag">Emerging · no defense program yet</div><h3>Space data centers</h3>
+        <dl><dt>Today</dt><dd>Demonstrations only: Starcloud-1 (H100 GPU, Nov 2025), Axiom nodes (Jan 2026), Google Suncatcher prototypes (early 2027).</dd>
+        <dt>Cost</dt><dd>One base-case model has orbit at more than 4× Earth's cost in 2026, about 30% more by the early 2030s, and cost parity around 2040. All of this depends on launch costs falling sharply (Starship).</dd>
+        <dt>Timeline (est.)</dt><dd>Pilot nodes for military sensor data are plausible in the early 2030s, with functional, scaled use in the late 2030s. No DoD program or budget exists yet.</dd></dl></div>
+    </div>
+
+    <div class="closing">
+      <h3>The bottom line</h3>
+      <p style="margin:0">Deterrence only works if every leg stays credible, and right now all three are in transition at once. <strong>Columbia</strong> has almost no schedule margin before Ohio-class boats retire. <strong>Sentinel</strong> has nearly doubled in cost, and on current estimates won't be fully fielded until the 2040s, so Minuteman III must keep working far longer than designed. <strong>The B-21</strong> is the bright spot, on schedule and speeding up. Beyond the triad, hypersonic threats, proliferated LEO tracking, drones and, eventually, <strong>orbital data centers</strong> will shape how these forces are warned, connected and protected. The decisions made in the next few years, on budgets, shipyards, silos and space infrastructure, will set the U.S. deterrent for the rest of the century.</p>
+    </div>
+
+    <div class="srcs">
+      <h4>Sources</h4>
+      <a href="https://www.everycrsreport.com/files/2026-05-06_IF11681_10a4e868c6cf56dc3162d76a76474b253f0d96ce.html">CRS: Defense Primer, LGM-35A Sentinel (May 2026)</a><br>
+      <a href="https://www.gao.gov/products/gao-26-108755">GAO-26-108755: ICBM modernization snapshot (Feb 2026)</a><br>
+      <a href="https://www.airandspaceforces.com/sentinel-icbm-to-have-first-launch-in-2027-go-operational-by-early-2030s">Air &amp; Space Forces: Sentinel first launch 2027, operational early 2030s</a><br>
+      <a href="https://breakingdefense.com/2026/02/exclusive-sentinel-icbm-to-clear-key-review-this-year-go-operational-in-early-2030s/">Breaking Defense: Sentinel restructure and $141B cap</a><br>
+      <a href="https://www.airandspaceforces.com/report-air-force-minuteman-iii-2050">Air &amp; Space Forces: Minuteman III could serve to 2050</a><br>
+      <a href="https://www.defensedaily.com/initial-operational-capability-by-end-of-fiscal-2033-for-sentinel-sasc-says/nuclear-modernization/">Defense Daily: SASC sets FY2033 IOC</a><br>
+      <a href="https://news.usni.org/2026/04/29/first-columbia-class-sub-tracking-to-2028-delivery-general-dynamics-says">USNI News: First Columbia tracking to 2028 delivery</a><br>
+      <a href="https://www.19fortyfive.com/?p=171405">19FortyFive: Columbia cost and schedule</a><br>
+      <a href="https://www.everycrsreport.com/reports/R41129.html">CRS: Columbia-class program</a><br>
+      <a href="https://www.airandspaceforces.com/weapons/b-21/">Air &amp; Space Forces: B-21 Raider</a><br>
+      <a href="https://www.defensenews.com/industry/techwatch/2026/02/24/us-air-force-accelerates-b-21-raider-production-projects-2027-fielding">Defense News: B-21 production +25%</a><br>
+      <a href="https://newsletter.semianalysis.com/p/to-boldly-go-the-case-for-space-datacenters">SemiAnalysis: The case for space datacenters (Jun 2026)</a><br>
+      <a href="https://www.forethought.org/research/will-we-really-put-data-centers-in-space">Forethought: Will we really put data centers in space?</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">About these animations.</strong> These are schematic illustrations based on publicly released descriptions (U.S. Navy and U.S. Air Force fact sheets, Minuteman Missile National Historic Site). Scale, geometry and timing are simplified: each rocket stage really burns for about a minute, and a full ICBM flight takes about 30 minutes. Missiles are drawn larger as the view zooms out so they stay visible. Radio calls, countdowns and strike effects are dramatized for illustration; they are not real procedures, and no real targets are depicted. Sound is synthesized in your browser; voice callouts use your browser's built-in speech.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const W=1000,H=560;
+const clamp=(x,a,b)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const easeOut=t=>1-(1-t)*(1-t);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const mixC=(c1,c2,t)=>'rgb('+c1.map((v,i)=>Math.round(lerp(v,c2[i],t))).join(',')+')';
+const STARS=Array.from({length:200},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,a:Math.random()*.7+.3}));
+const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const MISSILES={
+  trident:{w:8.5,len:54,stages:[[0,24],[24,38],[38,44]],body:'#c3c8c4',band:'#1d2125',nose:'blunt'},
+  minuteman:{w:6.2,len:60,stages:[[0,25],[25,39],[39,47]],body:'#e4e6e3',band:'#25292d',nose:'ogive'}
+};
+
+/* ---------- missile drawing ---------- */
+function noseHalf(ctx,M,top,side){
+  const h=M.w/2*side;ctx.beginPath();
+  if(M.nose==='blunt'){ctx.moveTo(0,top);ctx.lineTo(h,top);ctx.lineTo(h,top+3);ctx.quadraticCurveTo(h,top+9.5,0,top+10);}
+  else{ctx.moveTo(0,top);ctx.lineTo(h,top);ctx.bezierCurveTo(h,top+6,h*.45,top+11,0,top+13.5);}
+  ctx.closePath();
+}
+function drawFlame(ctx,h,y,scale,time){
+  const L=(30+Math.sin(time*57)*3+Math.random()*5)*scale, hw=h*(1+.45*(scale-1));
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  const r=h*10*Math.sqrt(scale);const rg=ctx.createRadialGradient(0,y,0,0,y,r);
+  rg.addColorStop(0,'rgba(255,190,110,.42)');rg.addColorStop(1,'rgba(255,120,40,0)');
+  ctx.fillStyle=rg;ctx.beginPath();ctx.arc(0,y,r,0,7);ctx.fill();
+  const g=ctx.createLinearGradient(0,y,0,y-L);
+  g.addColorStop(0,'rgba(255,255,236,1)');g.addColorStop(.18,'rgba(255,214,125,.95)');g.addColorStop(.5,'rgba(255,125,45,.55)');g.addColorStop(1,'rgba(255,60,20,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-h*.8,y);
+  ctx.bezierCurveTo(-hw*1.7,y-L*.3,-hw*.9,y-L*.75,0,y-L);ctx.bezierCurveTo(hw*.9,y-L*.75,hw*1.7,y-L*.3,h*.8,y);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(0,y-L*.11,h*.55,L*.13,0,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,240,200,.5)';for(let i=1;i<3;i++){ctx.beginPath();ctx.ellipse(0,y-L*(.25+i*.13),h*.3,L*.04,0,0,7);ctx.fill();}
+  ctx.restore();
+}
+function drawMissile(ctx,M,s,time){
+  ctx.save();ctx.translate(s.x,s.y);ctx.rotate(-s.ang);ctx.scale(s.k,s.k);
+  const w=M.w,h=w/2,top=M.stages[2][1];
+  const g=ctx.createLinearGradient(-h,0,h,0);
+  g.addColorStop(0,'#5a6168');g.addColorStop(.3,M.body);g.addColorStop(.55,'#f6f7f4');g.addColorStop(1,'#50575e');
+  if(s.first<3){const y0=M.stages[s.first][0];
+    if(s.burning)drawFlame(ctx,h,y0-4,s.flame,time);
+    ctx.fillStyle='#2b2f34';ctx.beginPath();ctx.moveTo(-h*.55,y0);ctx.lineTo(h*.55,y0);ctx.lineTo(h*.8,y0-4);ctx.lineTo(-h*.8,y0-4);ctx.closePath();ctx.fill();}
+  for(let i=s.first;i<3;i++){const[a,b]=M.stages[i];ctx.fillStyle=g;ctx.fillRect(-h,a,w,b-a);ctx.fillStyle=M.band;ctx.fillRect(-h,b-1,w,1);}
+  if(M.nose==='ogive'&&s.first===0){ctx.fillStyle=M.band;ctx.fillRect(-h,9,w,1.6);}
+  if(s.shroud){ctx.fillStyle=g;noseHalf(ctx,M,top,-1);ctx.fill();noseHalf(ctx,M,top,1);ctx.fill();
+    if(M.nose==='blunt'&&s.spike>0){const L=9*s.spike;ctx.strokeStyle='#9aa0a6';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,top+10);ctx.lineTo(0,top+10+L);ctx.stroke();ctx.fillStyle='#d0d4d0';ctx.beginPath();ctx.arc(0,top+10+L,1.1,0,7);ctx.fill();}
+  }else if(M.nose==='blunt'){
+    ctx.fillStyle='#41474d';ctx.fillRect(-h*.85,top,w*.85,3.2);
+    ctx.fillStyle='#1c2024';for(const x of[-2.6,0,2.6]){ctx.beginPath();ctx.moveTo(x-1.1,top+3.2);ctx.lineTo(x,top+8);ctx.lineTo(x+1.1,top+3.2);ctx.fill();}
+  }else{
+    ctx.fillStyle='#4a5056';ctx.fillRect(-h,top,w,4);
+    ctx.fillStyle='#1c2024';ctx.beginPath();ctx.moveTo(-h*.7,top+4);ctx.lineTo(0,top+11.5);ctx.lineTo(h*.7,top+4);ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ---------- scene engine ---------- */
+function buildFlight(cfg){
+  const dt=1/120,T0=cfg.tIgn,T1=cfg.boostEnd+1.5,N=Math.ceil((T1-T0)/dt)+2;
+  const X=new Float64Array(N),Y=new Float64Array(N),V=new Float64Array(N),A=new Float64Array(N);
+  const p=cfg.pre(T0);let x=p.x,y=p.y,v=cfg.v0||0;
+  for(let i=0;i<N;i++){const t=T0+i*dt,ang=cfg.pitch(t);X[i]=x;Y[i]=y;V[i]=v;A[i]=ang;
+    let acc=-8;for(const b of cfg.burns)if(t>=b.t0&&t<b.t1)acc=b.a;
+    v=Math.max(0,v+acc*dt);x+=Math.sin(ang)*v*dt;y+=Math.cos(ang)*v*dt;}
+  cfg.flight=t=>{if(t<T0)return cfg.pre(t);const f=Math.min((t-T0)/dt,N-1.001),i=Math.floor(f),r=f-i;
+    return{x:lerp(X[i],X[i+1],r),y:lerp(Y[i],Y[i+1],r),v:lerp(V[i],V[i+1],r),ang:lerp(A[i],A[i+1],r)}};
+}
+function camFor(cfg,s){const alt=Math.max(0,s.y);return{x:s.x*.6,y:Math.max(cfg.camY0,s.y*.65),zoom:cfg.Z0*cfg.zoomRef/(cfg.zoomRef+alt)};}
+function burningAt(cfg,t){return cfg.burns.some(b=>t>=b.t0&&t<b.t1);}
+function mstate(cfg,t){
+  const f=cfg.flight(t),cam=camFor(cfg,f);let first=0;for(const s of cfg.seps)if(t>=s)first++;
+  return{x:f.x,y:f.y,v:f.v,ang:f.ang,first,burning:burningAt(cfg,t),shroud:t<cfg.shroudT,
+    spike:cfg.spike?sstep(cfg.spike[0],cfg.spike[1],t):0,k:Math.max(1,40/(cfg.M.len*cam.zoom)),
+    flame:1+clamp(Math.max(0,f.y)/2500,0,2.2),cam};
+}
+function nozzle(cfg,s){const ly=cfg.M.stages[Math.min(s.first,2)][0]-4;return[s.x+Math.sin(s.ang)*ly*s.k,s.y+Math.cos(s.ang)*ly*s.k];}
+
+function exhaust(cfg,t0,t1,dt,add){
+  if(!burningAt(cfg,t1))return;
+  const n=Math.floor(150*dt+Math.random());
+  for(let i=0;i<n;i++){const t=lerp(t0,t1,(i+Math.random())/n),s=mstate(cfg,t),[nx,ny]=nozzle(cfg,s);
+    const fade=clamp(1-Math.max(0,ny)/11000,.07,1),k=s.k;
+    add({type:'smoke',x:nx+rnd(-1,1)*k,y:ny+rnd(-1,1)*k,vx:rnd(-6,6)*k-Math.sin(s.ang)*20*k,vy:rnd(-6,6)*k-Math.cos(s.ang)*20*k,
+      r:2.2*k,grow:2.8*k,life:rnd(5,8),a:.36*fade,c:[198,204,214]});}
+  // burst when an upper stage lights
+  for(const b of cfg.burns){if(t0<b.t0&&t1>=b.t0){const s=mstate(cfg,b.t0+.01),[nx,ny]=nozzle(cfg,s);
+    for(let i=0;i<34;i++)add({type:'fire',x:nx,y:ny,vx:rnd(-60,60)*s.k*.3,vy:rnd(-60,60)*s.k*.3,r:rnd(2,4)*s.k,grow:4*s.k,life:rnd(.3,.7)});}}
+}
+function stepParts(ps,dt){
+  for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.age+=dt;
+    if(p.age>=p.life){ps[i]=ps[ps.length-1];ps.pop();continue;}
+    switch(p.type){
+      case'bubble':p.vy+=40*dt;p.vx*=1-dt;p.x+=Math.sin(p.age*9+p.r)*.15;if(p.y>-.3){ps[i]=ps[ps.length-1];ps.pop();continue;}break;
+      case'spray':p.vy-=150*dt;if(p.y<-1&&p.vy<0){ps[i]=ps[ps.length-1];ps.pop();continue;}break;
+      case'fire':p.vx*=1-2.5*dt;p.vy*=1-2.5*dt;break;
+      default:p.vx*=1-1.3*dt;p.vy=p.vy*(1-1.3*dt)+(p.buoy||3)*dt;
+    }
+    p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.grow)p.r+=p.grow*dt;
+  }
+}
+function drawParts(ctx,ps,additive){
+  if(additive)ctx.globalCompositeOperation='lighter';
+  for(const p of ps){const isAdd=p.type==='fire';if(isAdd!==additive)continue;const u=p.age/p.life;
+    if(p.type==='bubble'){ctx.strokeStyle='rgba(200,235,255,'+(.55*(1-u)).toFixed(3)+')';ctx.lineWidth=.45;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.stroke();continue;}
+    let col;
+    if(p.type==='spray')col='rgba(232,244,255,'+(.85*(1-u)).toFixed(3)+')';
+    else if(isAdd){col='rgba(255,'+Math.round(lerp(225,90,u))+','+Math.round(lerp(150,30,u))+','+(.9*(1-u)).toFixed(3)+')';}
+    else{const a=p.a*Math.min(1,p.age/.25)*(1-u);col='rgba('+p.c[0]+','+p.c[1]+','+p.c[2]+','+a.toFixed(3)+')';}
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
+  ctx.globalCompositeOperation='source-over';
+}
+function drawDebris(ctx,cfg,t){
+  const M=cfg.M,kNow=mstate(cfg,t).k;
+  cfg.seps.forEach((te,i)=>{const tau=t-te;if(tau<0||tau>9)return;
+    const S=cfg.flight(te),k0=mstate(cfg,te).k,dx=Math.sin(S.ang),dy=Math.cos(S.ang),[a,b]=M.stages[i],c=(a+b)/2;
+    const x=S.x+dx*c*k0+dx*S.v*tau*.9-dx*25*tau*kNow,y=S.y+dy*c*k0+dy*S.v*tau*.9-dy*25*tau*kNow-20*tau*tau;
+    const ang=S.ang+.7*tau*(i?-1:1);
+    ctx.save();ctx.globalAlpha=1-sstep(6,9,tau);ctx.translate(x,y);ctx.rotate(-ang);ctx.scale(kNow,kNow);ctx.translate(0,-c);
+    ctx.fillStyle='#8f969c';ctx.fillRect(-M.w/2,a,M.w,b-a);ctx.fillStyle='#2b2f34';ctx.fillRect(-M.w*.38,a-3.5,M.w*.76,3.5);
+    if(tau<.8){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,140,60,'+(.6*(1-tau/.8))+')';ctx.beginPath();ctx.arc(0,a-4,M.w*.6,0,7);ctx.fill();}
+    ctx.restore();});
+  const tau=t-cfg.shroudT;
+  if(tau>=0&&tau<7){const S=cfg.flight(cfg.shroudT),k0=mstate(cfg,cfg.shroudT).k,top=M.stages[2][1],c=top+5,dx=Math.sin(S.ang),dy=Math.cos(S.ang);
+    for(const side of[-1,1]){const off=(4+16*tau)*kNow*side;
+      const x=S.x+dx*c*k0+dx*S.v*tau*.95+dy*off,y=S.y+dy*c*k0+dy*S.v*tau*.95-dx*off-15*tau*tau;
+      ctx.save();ctx.globalAlpha=1-sstep(4,7,tau);ctx.translate(x,y);ctx.rotate(-(S.ang+side*1.1*tau));ctx.scale(kNow,kNow);ctx.translate(0,-c);
+      ctx.fillStyle='#c9cdc9';noseHalf(ctx,M,top,side);ctx.fill();ctx.restore();}}
+}
+function drawSky(ctx,cam,hy){
+  const f=clamp(cam.y/2600,0,1);
+  const g=ctx.createLinearGradient(0,0,0,Math.max(hy,2));
+  g.addColorStop(0,mixC([7,16,34],[0,0,3],f));g.addColorStop(.7,mixC([22,42,72],[2,5,14],f));g.addColorStop(1,mixC([86,90,110],[10,22,44],f));
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const sa=.12+.88*f;ctx.fillStyle='#fff';
+  for(const s of STARS){if(s.y<hy-12){ctx.globalAlpha=s.a*sa;ctx.fillRect(s.x,s.y,s.r,s.r);}}
+  ctx.globalAlpha=1;
+  if(hy>-200&&hy<H+300){const rg=ctx.createRadialGradient(W*.8,hy,0,W*.8,hy,560);
+    rg.addColorStop(0,'rgba(255,150,90,'+(.3*(1-f*.7))+')');rg.addColorStop(1,'rgba(255,150,90,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);}
+}
+function callout(ctx,cam,wx,wy,dx,dy,text,a){
+  if(a<=0)return;const sx=W/2+(wx-cam.x)*cam.zoom,sy=H/2-(wy-cam.y)*cam.zoom,ex=sx+dx,ey=sy+dy,dir=dx<0?-1:1;
+  ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(255,178,74,.75)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.lineTo(ex+14*dir,ey);ctx.stroke();
+  ctx.fillStyle='#ffb24a';ctx.beginPath();ctx.arc(sx,sy,2.4,0,7);ctx.fill();
+  ctx.font='500 11px "IBM Plex Mono", monospace';ctx.textAlign=dir<0?'right':'left';ctx.textBaseline='middle';
+  ctx.fillStyle='rgba(0,0,0,.55)';const tw=ctx.measureText(text).width;ctx.fillRect(dir<0?ex-20-tw-4:ex+18-4,ey-9,tw+8,18);
+  ctx.fillStyle='#e8eef5';ctx.fillText(text,ex+20*dir,ey);ctx.restore();
+}
+
+/* ---------- trajectory view ---------- */
+const EX=500,EY=H+1220,ER=1300,A0=-.31,A1=.31;
+function trajPt(cfg,u,off){const a=lerp(A0,A1,u)+(off||0)*sstep(.12,1,u),h=cfg.apex*Math.pow(Math.max(0,Math.sin(Math.PI*u)),.75),r=ER+h;return[EX+r*Math.sin(a),EY-r*Math.cos(a)];}
+function uAt(cfg,t){return .07+.93*clamp((t-cfg.trajStart)/(cfg.dur-1.4-cfg.trajStart),0,1);}
+function tAtU(cfg,u){return cfg.trajStart+(u-.07)/.93*(cfg.dur-1.4-cfg.trajStart);}
+function strokePath(ctx,cfg,u0,u1,off,color,width,dash){
+  if(u1<=u0)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash||[]);ctx.beginPath();
+  const n=Math.max(2,Math.ceil((u1-u0)*160));for(let i=0;i<=n;i++){const[x,y]=trajPt(cfg,lerp(u0,u1,i/n),off);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.stroke();ctx.setLineDash([]);
+}
+function label(ctx,x,y,text,sub,align,color){
+  ctx.textAlign=align||'left';ctx.textBaseline='alphabetic';
+  ctx.font='600 12px "IBM Plex Mono", monospace';ctx.fillStyle=color||'#e8eef5';ctx.fillText(text,x,y);
+  if(sub){ctx.font='400 10.5px "IBM Plex Mono", monospace';ctx.fillStyle='rgba(190,205,222,.7)';ctx.fillText(sub,x,y+15);}
+}
+function drawTraj(ctx,cfg,t){
+  ctx.fillStyle='#02040a';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff';for(const s of STARS){ctx.globalAlpha=s.a*.8;ctx.fillRect(s.x,s.y,s.r,s.r);}ctx.globalAlpha=1;
+  const ag=ctx.createRadialGradient(EX,EY,ER-4,EX,EY,ER+46);ag.addColorStop(0,'rgba(90,170,255,.55)');ag.addColorStop(.35,'rgba(60,130,230,.16)');ag.addColorStop(1,'rgba(40,100,200,0)');
+  ctx.fillStyle=ag;ctx.beginPath();ctx.arc(EX,EY,ER+46,0,7);ctx.fill();
+  const eg=ctx.createLinearGradient(0,EY-ER,0,H);eg.addColorStop(0,'#1f5f90');eg.addColorStop(1,'#061626');
+  ctx.fillStyle=eg;ctx.beginPath();ctx.arc(EX,EY,ER,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(140,200,255,.25)';ctx.setLineDash([3,6]);ctx.lineWidth=1;ctx.beginPath();ctx.arc(EX,EY,ER+18,-Math.PI/2-.4,-Math.PI/2+.4);ctx.stroke();ctx.setLineDash([]);
+  const ka=-.19;label(ctx,EX+(ER+24)*Math.sin(ka),EY-(ER+24)*Math.cos(ka)-4,'~100 KM','EDGE OF SPACE','left','rgba(160,205,240,.75)');
+
+  const u=uAt(cfg,t),uB=.07,uT=.88;
+  strokePath(ctx,cfg,0,uB,0,'rgba(255,178,74,.25)',1.5);
+  strokePath(ctx,cfg,uB,uT,0,'rgba(105,210,255,.25)',1.5,[5,6]);
+  strokePath(ctx,cfg,uT,1,0,'rgba(255,91,79,.3)',1.5);
+  strokePath(ctx,cfg,0,Math.min(u,uB),0,'#ffb24a',2.4);
+  const rvU=.12,offs=cfg.rvOffs;
+  if(u>uB)strokePath(ctx,cfg,uB,Math.min(u,rvU),0,'#69d2ff',2.2);
+  if(u>rvU){for(const o of offs){strokePath(ctx,cfg,rvU,Math.min(u,uT),o,'rgba(105,210,255,.9)',1.4);
+    if(u>uT)strokePath(ctx,cfg,uT,u,o,'#ff6a4f',1.8);}}
+
+  // apex marker
+  const[axp,ayp]=trajPt(cfg,.5,0);
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(axp,ayp+8);ctx.lineTo(axp,EY-ER-2);ctx.stroke();ctx.setLineDash([]);
+  label(ctx,axp,ayp-34,'MIDCOURSE','UNPOWERED ARC THROUGH SPACE · ~20+ MIN','center','#69d2ff');
+  label(ctx,axp+8,(ayp+EY-ER)/2,cfg.apogee[0],cfg.apogee[1],'left','rgba(220,230,240,.8)');
+  const[bx,by]=trajPt(cfg,.035,0);label(ctx,bx+16,by+6,'BOOST','3 STAGES · ~3 MIN','left','#ffb24a');
+  const[tx,ty]=trajPt(cfg,.9,0);label(ctx,tx-58,ty-30,'TERMINAL','REENTRY · 1–2 MIN','left','#ff6a4f');
+  const[lx,ly]=trajPt(cfg,0,0);
+  ctx.fillStyle='#ffb24a';ctx.beginPath();ctx.moveTo(lx,ly-7);ctx.lineTo(lx+5,ly+1);ctx.lineTo(lx-5,ly+1);ctx.fill();
+  label(ctx,lx+12,ly-2,'LAUNCH',cfg.launchLabel,'left','#fff');
+
+  // moving objects
+  const glow=(x,y,r,c)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();};
+  ctx.globalCompositeOperation='lighter';
+  if(u<=rvU){const[x,y]=trajPt(cfg,u,0);glow(x,y,14,'rgba(255,220,160,.8)');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();}
+  else{const ub=Math.min(u,rvU+.1),fa=1-sstep(rvU,rvU+.1,u);if(fa>0){const[x,y]=trajPt(cfg,ub,0);ctx.globalAlpha=fa;glow(x,y,10,'rgba(255,220,160,.6)');ctx.globalAlpha=1;}
+    for(const o of offs){const[x,y]=trajPt(cfg,u,o);const hot=sstep(uT,uT+.04,u);
+      glow(x,y,8+16*hot,hot>0?'rgba(255,120,60,.9)':'rgba(170,230,255,.7)');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,1.9,0,7);ctx.fill();}}
+  ctx.globalCompositeOperation='source-over';
+  if(u>=1){const tEnd=tAtU(cfg,1),dtE=t-tEnd;for(const o of offs){const[x,y]=trajPt(cfg,1,o);
+    for(let r=0;r<2;r++){const d=dtE-r*.35;if(d<0)continue;ctx.strokeStyle='rgba(255,140,90,'+Math.max(0,.8-d*.6)+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,y,6+d*22,2+d*7,0,0,7);ctx.stroke();}}}
+  // footer readout
+  ctx.textAlign='center';ctx.font='500 11px "IBM Plex Mono", monospace';ctx.fillStyle='rgba(214,230,246,.55)';
+  ctx.fillText(cfg.flightNote,W/2,26);
+  const rem=cfg.flightSec-missionSec(cfg,t),blink=rem<120&&Math.floor(t*3)%2===0;
+  for(const o of offs){const[x,y]=trajPt(cfg,1,o);reticle(ctx,x,y-2,t,'rgba(255,91,79,.9)',o===offs[0]||offs.length===1?11:7);}
+  {const[x,y]=trajPt(cfg,1,0);ctx.textAlign='right';ctx.font='600 11px "IBM Plex Mono", monospace';ctx.fillStyle='#ff7a62';ctx.fillText('TARGET AREA',x-24,y-40);
+   ctx.font='700 19px "IBM Plex Mono", monospace';ctx.fillStyle=blink?'#fff':'#ff5b4f';ctx.fillText(rem>0?'T−'+fmtMS(rem):'ON TARGET',x-24,y-20);}
+}
+
+/* ---------- SLBM scene ---------- */
+function drawSub(ctx,t){
+  const hg=ctx.createLinearGradient(0,-114,0,-180);hg.addColorStop(0,'#3d444b');hg.addColorStop(.35,'#22282d');hg.addColorStop(1,'#0b0e10');
+  ctx.fillStyle=hg;
+  ctx.beginPath();ctx.moveTo(-168,-118);ctx.lineTo(-166,-94);ctx.quadraticCurveTo(-165,-90,-160,-90);ctx.lineTo(-140,-90);ctx.quadraticCurveTo(-134,-91,-133,-96);ctx.lineTo(-130,-118);ctx.closePath();ctx.fill();
+  ctx.fillRect(-182,-104.5,64,2.2);
+  ctx.fillRect(-122,-121,224,7);
+  ctx.beginPath();ctx.moveTo(-190,-120);ctx.lineTo(115,-120);ctx.quadraticCurveTo(175,-124,205,-150);ctx.quadraticCurveTo(175,-176,115,-180);ctx.lineTo(-190,-180);ctx.quadraticCurveTo(-228,-180,-228,-150);ctx.quadraticCurveTo(-228,-120,-190,-120);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(182,-140);ctx.lineTo(194,-124);ctx.lineTo(203,-124);ctx.lineTo(203,-146);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(182,-160);ctx.lineTo(194,-176);ctx.lineTo(203,-176);ctx.lineTo(203,-154);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#14181b';ctx.fillRect(203,-158,6,16);
+  ctx.fillStyle='#525b63';for(let x=-100;x<=80;x+=20)if(x!==0)ctx.fillRect(x-6,-114.3,12,1.3);
+  ctx.fillStyle='rgba(0,0,0,.35)';for(let x=-185;x<105;x+=9)ctx.fillRect(x,-170,4,1.2);
+  ctx.fillStyle='#030507';ctx.fillRect(-8,-179,16,65);ctx.strokeStyle='#5b6670';ctx.lineWidth=.8;ctx.strokeRect(-8,-179,16,65);
+  ctx.strokeStyle='rgba(91,102,112,.5)';ctx.beginPath();ctx.moveTo(-11,-179);ctx.lineTo(-11,-114);ctx.moveTo(11,-179);ctx.lineTo(11,-114);ctx.stroke();
+  if(t>3.3&&t<4.8){const a=sstep(3.3,3.55,t)*(1-sstep(4,4.8,t));ctx.save();ctx.globalCompositeOperation='lighter';
+    const g=ctx.createRadialGradient(0,-178,0,0,-178,18);g.addColorStop(0,'rgba(255,245,225,'+(.7*a)+')');g.addColorStop(1,'rgba(255,245,225,0)');ctx.fillStyle=g;ctx.fillRect(-8,-179,16,30);ctx.restore();}
+  const ha=1.95*sstep(2,3.3,t);ctx.save();ctx.translate(8,-114);ctx.rotate(-ha);ctx.fillStyle='#59626a';ctx.fillRect(-16,0,16,2.4);ctx.restore();
+}
+const SLBM={
+  id:'slbm',M:MISSILES.trident,t0:3.5,flightSec:1080,
+  countdown:[{t:.5,txt:'3'},{t:1.5,txt:'2'},{t:2.5,txt:'1'},{t:3.5,txt:'LAUNCH',go:1,hold:1.2},{u:1,txt:'TIME ON TARGET',red:1,hold:2.6}],
+  cues:[{t:.06,sfx:'klaxon'},{t:.12,who:'CAPTAIN',say:'Man battle stations missile.'},{t:1.7,who:'WEAPONS OFFICER',say:'Tube one, hatch opening.'},{t:2,sfx:'hatch'},
+    {t:3.42,who:'CAPTAIN',say:'Fire.'},{t:3.5,sfx:'eject'},{t:5,who:'WEAPONS OFFICER',say:'Missile away.'},{t:5.95,sfx:'splash'},{t:6.6,sfx:'ignite'},
+    {t:7.4,who:'WEAPONS OFFICER',say:'Ignition. Good first stage.'},{t:12,sfx:'clunk'},{t:12.4,who:'WEAPONS OFFICER',say:'Stage separation.'},{t:14.6,sfx:'pop'},
+    {t:16.5,sfx:'clunk'},{t:16.9,who:'WEAPONS OFFICER',say:'Third stage burning.'},{t:20.6,who:'WEAPONS OFFICER',say:'Burnout. Bus deploying.'},
+    {u:.12,sfx:'chirp'},{u:.14,who:'WEAPONS OFFICER',say:'Reentry vehicles released.'},{u:.5,who:'CAPTAIN',say:'Midcourse. On trajectory.'},
+    {u:.88,sfx:'klaxon'},{u:.885,who:'WEAPONS OFFICER',say:'Reentry. Final countdown.'},{u:1,sfx:'boom',who:'WEAPONS OFFICER',say:'Time on target.'}],dur:34,Z0:1.5,camY0:-90,zoomRef:130,tIgn:6.6,v0:4,
+  pre:t=>{let y=-177;if(t>=3.5&&t<6)y=lerp(-177,2,easeOut((t-3.5)/2.5));else if(t>=6)y=2+(t-6)*4;return{x:0,y,ang:0,v:0}},
+  burns:[{t0:6.6,t1:12,a:100},{t0:12.3,t1:16.5,a:160},{t0:16.8,t1:20,a:220}],
+  pitch:t=>1.05*sstep(8,20,t),seps:[12,16.5],shroudT:14.6,spike:[6.9,7.4],boostEnd:20,trajStart:20.5,
+  apex:240,rvOffs:[-.045,-.018,.01,.034],apogee:['APOGEE','VARIES WITH RANGE'],launchLabel:'SUBMERGED SSBN',
+  flightNote:'FLIGHT TIME DEPENDS ON WHERE THE SUBMARINE LAUNCHES',
+  spawn(t0,t1,dt,add){
+    const s=this.flight(t1),s0=this.flight(t0),top=s.y+54,top0=s0.y+54;
+    if(t1>3.5&&t1<8&&s.y<0){const n=Math.floor(170*dt+Math.random());for(let i=0;i<n;i++){const y=rnd(s.y-6,Math.min(top,0));if(y<-.5)add({type:'bubble',x:rnd(-7,7),y,vx:rnd(-12,12),vy:rnd(10,50),r:rnd(.6,2.2),life:rnd(1.5,3)});}}
+    if(t1>3.5&&t1<10){const n=Math.floor(70*dt*(1-sstep(6,10,t1))+Math.random());for(let i=0;i<n;i++)add({type:'bubble',x:rnd(-6,6),y:-114,vx:rnd(-6,6),vy:rnd(20,60),r:rnd(1,3),life:rnd(2,4)});}
+    if(top0<0&&top>=0)for(let i=0;i<70;i++)add({type:'spray',x:rnd(-6,6),y:.5,vx:rnd(-50,50),vy:rnd(30,110),r:rnd(.6,1.6),life:rnd(1,1.8)});
+    if(s0.y<0&&s.y>=0)for(let i=0;i<150;i++)add({type:'spray',x:rnd(-8,8),y:.5,vx:rnd(-70,70),vy:rnd(40,170),r:rnd(.6,2),life:rnd(1.2,2.2)});
+    if(s.y<0&&top>0){const n=Math.floor(160*dt+Math.random());for(let i=0;i<n;i++)add({type:'spray',x:rnd(-6,6),y:.5,vx:rnd(-40,40),vy:rnd(20,80),r:rnd(.5,1.3),life:rnd(.8,1.4)});}
+    if(t0<this.tIgn&&t1>=this.tIgn){const st=mstate(this,this.tIgn+.01),[nx,ny]=nozzle(this,st);for(let i=0;i<50;i++)add({type:'fire',x:nx,y:ny,vx:rnd(-70,70),vy:rnd(-60,20),r:rnd(2,5),grow:8,life:rnd(.3,.7)});}
+    if(burningAt(this,t1)){const st=mstate(this,t1),[nx,ny]=nozzle(this,st);if(ny<90){const n=Math.floor(240*dt*(1-ny/90)+Math.random());
+      for(let i=0;i<n;i++)add({type:'steam',x:nx+rnd(-14,14),y:rnd(0,4),vx:rnd(-95,95),vy:rnd(4,30),r:rnd(3,6),grow:rnd(6,12),life:rnd(3,6),a:.42,buoy:6,c:[236,240,245]});}}
+    exhaust(this,t0,t1,dt,add);
+  },
+  env(ctx,t,vb,cam,layer){
+    const w=vb.xR-vb.xL+40;
+    if(layer==='back'){
+      if(vb.yB<0){const g=ctx.createLinearGradient(0,0,0,-320);g.addColorStop(0,'#105069');g.addColorStop(.5,'#06283b');g.addColorStop(1,'#020c14');
+        ctx.fillStyle=g;ctx.fillRect(vb.xL-20,vb.yB-20,w,-(vb.yB-20));}
+      const ra=1-sstep(8,10,t);if(ra>0){ctx.fillStyle='rgba(130,205,235,'+(.04*ra)+')';
+        for(let i=0;i<5;i++){const x=-260+i*130+Math.sin(t*.4+i)*10;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+34,0);ctx.lineTo(x+110,-260);ctx.lineTo(x+60,-260);ctx.fill();}}
+      drawSub(ctx,t);
+      if(t>3.5&&t<6.2){const s=this.flight(t),a=sstep(3.5,3.8,t)*(1-sstep(5.4,6.2,t));
+        ctx.fillStyle='rgba(215,238,255,'+(.3*a)+')';ctx.beginPath();ctx.ellipse(0,s.y-2,8.5,8,0,0,7);ctx.fill();}
+    }else{
+      if(vb.yB<0){ctx.fillStyle='rgba(3,30,48,.32)';ctx.fillRect(vb.xL-20,vb.yB-20,w,-(vb.yB-20));}
+      ctx.strokeStyle='rgba(160,215,235,.75)';ctx.lineWidth=1.4/cam.zoom;ctx.beginPath();
+      const n=140;for(let i=0;i<=n;i++){const x=lerp(vb.xL-20,vb.xR+20,i/n),y=.9*Math.sin(x*.06+t*1.7)+.5*Math.sin(x*.13-t*2.3);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+      if(t>5.9&&t<10){const d=t-5.9;ctx.strokeStyle='rgba(235,245,255,'+(.7*(1-d/4.1))+')';ctx.lineWidth=1.2/cam.zoom;ctx.beginPath();ctx.ellipse(0,0,8+d*16,1.2+d*.6,0,0,7);ctx.stroke();}
+    }
+  },
+  labels(ctx,t,cam){const a=1-sstep(5.2,7,t);
+    callout(ctx,cam,-150,-92,-40,-46,'SAIL',a);
+    callout(ctx,cam,-200,-165,-6,70,'OHIO-CLASS SSBN · 560 FT',a);
+    callout(ctx,cam,8,-165,110,62,'LAUNCH TUBE · 1 OF 20',a);
+    callout(ctx,cam,4,-140,120,-30,'TRIDENT II D5',a*(1-sstep(3.6,4.2,t)));
+    callout(ctx,cam,240,0,-30,-44,'SEA SURFACE',a);
+  },
+  phases:[
+    {t:0,name:'Launch depth',text:'An Ohio-class ballistic-missile submarine slows and hovers at launch depth. Its 20 missile tubes stand vertically in two rows behind the sail, under the raised "turtleback" of the hull.'},
+    {t:2,name:'Muzzle hatch opens',text:'The heavy hatch on top of the launch tube swings open. A thin dome-shaped closure underneath still keeps the sea out until the missile punches through it.'},
+    {t:3.5,name:'Cold launch: gas ejection',text:'No rocket fires underwater. A gas generator at the bottom of the tube flashes water into high-pressure steam, shoving the roughly 130,000-lb missile up and out inside a bubble of gas.'},
+    {t:5,name:'Rising through the water',text:'The missile coasts up through the water column and slows as it climbs. Meanwhile the submarine compensates for the sudden loss of weight so it can hold depth.'},
+    {t:5.95,name:'Broach',text:'The nose breaks the surface and the missile leaps clear of the water, hanging almost motionless for an instant.'},
+    {t:6.6,name:'First-stage ignition',text:'Once clear of the sea, the first-stage solid rocket motor ignites. An extendable aerospike then telescopes out of the nose, reshaping the airflow to cut drag and add range.'},
+    {t:12,name:'Stage 1 separation',text:'The spent first stage falls away and the second stage lights. In reality each stage burns for about a minute; time here is compressed.'},
+    {t:14.6,name:'Nose fairing jettison',text:'Above most of the atmosphere the nose fairing splits off, exposing the reentry bodies mounted on the equipment section.'},
+    {t:16.5,name:'Stage 2 → stage 3',text:'The second stage separates. The third stage finishes the boost while the missile pitches over onto its ballistic path.'},
+    {t:20.5,name:'Post-boost',text:'With the motors burned out, the post-boost vehicle (the "bus") fine-tunes its path and releases its reentry vehicles one at a time. Trident II can carry several independently targeted warheads (MIRVs).',sub:1},
+    {t:0,u:.2,name:'Midcourse',text:'The longest part of the flight: an unpowered arc far above the atmosphere. The reentry vehicles now follow their own separate paths.',sub:1},
+    {t:0,u:.88,name:'Reentry',text:'The reentry vehicles plunge back into the atmosphere at hypersonic speed, heat shields glowing. A submarine can launch from closer in than a silo, so its missile\'s flight can be much shorter than an ICBM\'s.',sub:1}
+  ]
+};
+
+/* ---------- ICBM scene ---------- */
+const ICBM={
+  id:'icbm',M:MISSILES.minuteman,t0:5,flightSec:1800,
+  countdown:[{t:2,txt:'3'},{t:3,txt:'2'},{t:4,txt:'1'},{t:5,txt:'IGNITION',go:1,hold:1.2},{u:1,txt:'TIME ON TARGET',red:1,hold:2.6}],
+  cues:[{t:.06,sfx:'klaxon'},{t:.12,who:'CREW COMMANDER',say:'Launch order valid and authenticated.'},{t:2.2,who:'CREW COMMANDER',say:'Turn keys on my mark. Mark.'},
+    {t:2.9,sfx:'keys'},{t:3,sfx:'door'},{t:5,sfx:'ignite'},{t:5.7,who:'DEPUTY',say:'Liftoff. Missile away.'},{t:11.5,sfx:'clunk'},{t:11.9,who:'DEPUTY',say:'Stage one separation.'},
+    {t:15.8,sfx:'clunk'},{t:16.2,who:'DEPUTY',say:'Stage two separation.'},{t:17.2,sfx:'pop'},{t:20.1,who:'DEPUTY',say:'Post-boost vehicle active.'},
+    {u:.12,sfx:'chirp'},{u:.14,who:'DEPUTY',say:'Reentry vehicle released.'},{u:.5,who:'CREW COMMANDER',say:'Midcourse. On trajectory.'},
+    {u:.88,sfx:'klaxon'},{u:.885,who:'CREW COMMANDER',say:'Reentry. Final countdown.'},{u:1,sfx:'boom',who:'CREW COMMANDER',say:'Time on target.'}],dur:34,Z0:2.4,camY0:-30,zoomRef:90,tIgn:5,v0:0,
+  pre:()=>({x:0,y:-74,ang:0,v:0}),
+  burns:[{t0:5,t1:11.5,a:100},{t0:11.8,t1:15.8,a:150},{t0:16.1,t1:19.5,a:210}],
+  pitch:t=>1*sstep(7.2,19.5,t),seps:[11.5,15.8],shroudT:17.2,boostEnd:19.5,trajStart:20,
+  apex:290,rvOffs:[0],apogee:['APOGEE ~1,200 KM','HIGHEST POINT OF THE ARC'],launchLabel:'SILO, GREAT PLAINS',
+  flightNote:'TOTAL FLIGHT TIME ≈ 30 MINUTES',
+  spawn(t0,t1,dt,add){
+    if(t1>3&&t1<4.9){const dx=56*sstep(3,4.8,t1),n=Math.floor(50*dt+Math.random());
+      for(let i=0;i<n;i++)add({type:'dust',x:-16+dx+rnd(0,32),y:1,vx:rnd(-14,14),vy:rnd(2,10),r:rnd(1.2,2.4),grow:2.5,life:rnd(1.5,2.5),a:.35,buoy:1,c:[150,128,100]});}
+    if(t0<this.tIgn&&t1>=this.tIgn)for(let i=0;i<40;i++)add({type:'fire',x:rnd(-5,5),y:rnd(-2,2),vx:rnd(-50,50),vy:rnd(60,180),r:rnd(2,4),grow:6,life:rnd(.4,.8)});
+    if(burningAt(this,t1)){const st=mstate(this,t1),[nx,ny]=nozzle(this,st);
+      if(ny<6){const n=Math.floor(230*dt+Math.random());for(let i=0;i<n;i++){
+        if(Math.random()<.45)add({type:'fire',x:rnd(-6,6),y:rnd(0,4),vx:rnd(-40,40),vy:rnd(60,170),r:rnd(2,4),grow:6,life:rnd(.35,.7)});
+        add({type:'smoke',x:rnd(-7,7),y:2,vx:rnd(-80,80),vy:rnd(15,75),r:rnd(4,7),grow:rnd(5,10),life:rnd(5,9),a:.5,buoy:5,c:[172,164,154]});}}
+      else if(ny<90){const n=Math.floor(160*dt*(1-ny/90)+Math.random());for(let i=0;i<n;i++)add({type:'smoke',x:rnd(-9,9),y:2,vx:rnd(-90,90),vy:rnd(5,25),r:rnd(4,7),grow:rnd(6,10),life:rnd(5,8),a:.45,buoy:4,c:[176,168,158]});}}
+    exhaust(this,t0,t1,dt,add);
+  },
+  env(ctx,t,vb,cam,layer){
+    if(layer!=='back')return;
+    const w=vb.xR-vb.xL+40;
+    ctx.fillStyle='#0b1620';ctx.beginPath();ctx.moveTo(vb.xL-20,0);
+    const n=120;for(let i=0;i<=n;i++){const x=lerp(vb.xL-20,vb.xR+20,i/n);ctx.lineTo(x,9+6*Math.sin(x*.013)+4*Math.sin(x*.037+1));}
+    ctx.lineTo(vb.xR+20,0);ctx.closePath();ctx.fill();
+    if(vb.yB<0){const g=ctx.createLinearGradient(0,0,0,-130);g.addColorStop(0,'#3b2d21');g.addColorStop(1,'#130e0a');ctx.fillStyle=g;ctx.fillRect(vb.xL-20,vb.yB-20,w,-(vb.yB-20));
+      ctx.fillStyle='rgba(0,0,0,.18)';for(const y of[-22,-47,-71,-96])ctx.fillRect(vb.xL-20,y,w,.8);}
+    ctx.fillStyle='#5d6266';ctx.fillRect(-12,-86,24,86);ctx.fillStyle='#101316';ctx.fillRect(-7.5,-80,15,80);
+    ctx.fillStyle='rgba(255,255,255,.05)';for(let y=-78;y<0;y+=8)ctx.fillRect(-7.5,y,15,.4);
+    ctx.fillStyle='#5d6266';ctx.fillRect(-34,-36,22,28);ctx.fillStyle='#1b1f23';ctx.fillRect(-32,-34,18,24);
+    ctx.fillStyle='rgba(105,210,255,.55)';ctx.fillRect(-30,-30,3,2);ctx.fillRect(-25,-30,3,2);ctx.fillStyle='rgba(126,224,161,.6)';ctx.fillRect(-30,-25,8,1.2);
+    ctx.fillStyle='#344a2a';ctx.fillRect(vb.xL-20,-1.6,w,1.6);
+    ctx.fillStyle='#57554e';ctx.fillRect(-42,-.6,150,.9);
+    ctx.fillStyle='#2a2d30';ctx.fillRect(12,0,74,1.2);
+    ctx.fillStyle='#48505a';ctx.strokeStyle='rgba(110,120,132,.6)';ctx.lineWidth=.35;
+    for(const[x0,x1]of[[-92,-44],[90,122]]){for(let x=x0;x<=x1;x+=8)ctx.fillRect(x,0,.8,9);ctx.beginPath();for(const y of[3,6,9]){ctx.moveTo(x0,y);ctx.lineTo(x1+.8,y);}ctx.stroke();}
+    ctx.fillStyle='#454c54';ctx.fillRect(-60.5,0,1,27);ctx.fillRect(-64,22,8,.8);ctx.fillRect(-63,17,6,.8);
+    const dx=56*sstep(3,4.8,t);
+    ctx.fillStyle='#8a8e91';ctx.fillRect(-16+dx,0,32,6);ctx.fillStyle='#a9adb0';ctx.fillRect(-16+dx,5,32,1);ctx.fillStyle='#55595c';ctx.fillRect(-16+dx,0,32,.8);
+    if(burningAt(this,t)){const s=this.flight(t);if(s.y<40){ctx.save();ctx.globalCompositeOperation='lighter';const a=1-sstep(-20,40,s.y);
+      const g=ctx.createRadialGradient(0,-20,0,0,-20,70);g.addColorStop(0,'rgba(255,170,80,'+(.5*a)+')');g.addColorStop(1,'rgba(255,120,40,0)');ctx.fillStyle=g;ctx.fillRect(-70,-90,140,160);ctx.restore();}}
+  },
+  labels(ctx,t,cam){const a=1-sstep(4.6,6.2,t);
+    callout(ctx,cam,-3.2,-48,-120,34,'MINUTEMAN III · 60 FT',a);
+    callout(ctx,cam,16,6,70,-58,'LAUNCHER CLOSURE · ~110 TONS',a*(1-sstep(2.6,3.1,t)));
+    callout(ctx,cam,-32,-22,-80,-40,'LAUNCHER EQUIPMENT ROOM',a);
+    callout(ctx,cam,12,-70,90,26,'HARDENED SILO · ~80 FT DEEP',a);
+    callout(ctx,cam,-60,26,-40,-26,'ANTENNA',a);
+  },
+  phases:[
+    {t:0,name:'On alert',text:'A Minuteman III waits in an unmanned, hardened silo called a Launch Facility. Two-officer crews in an underground Launch Control Center miles away monitor a group of these silos.'},
+    {t:1.6,name:'Launch order executed',text:'Only the President can order a launch, and the order must be authenticated. Crews turn their keys together, and a second control center must concur. No single person can launch a missile.'},
+    {t:3,name:'Silo door opens',text:'Gas-driven actuators shove the roughly 110-ton launcher closure aside along its rails, opening the silo to the sky in seconds.'},
+    {t:5,name:'Hot launch',text:'Unlike the submarine\'s cold launch, the first stage ignites inside the silo. Fire and exhaust blast up the narrow shaft and out of the opening.'},
+    {t:6.3,name:'Liftoff',text:'The missile clears the silo and accelerates almost straight up, then begins pitching over toward its trajectory.'},
+    {t:11.5,name:'Stage 1 separation',text:'The spent first stage drops away and the second stage ignites. Each real stage burns for about a minute; time here is compressed.'},
+    {t:15.8,name:'Stage 2 separation',text:'The second stage separates and the third stage takes over, pushing the missile toward a speed of roughly 15,000 mph.'},
+    {t:17.2,name:'Shroud jettison',text:'High above the atmosphere, the aerodynamic shroud splits open and falls away, exposing the post-boost vehicle and reentry vehicle.'},
+    {t:20,name:'Post-boost',text:'The post-boost vehicle makes final adjustments and releases the reentry vehicle. Today\'s Minuteman IIIs carry a single warhead, though the missile was designed to carry up to three.',sub:1},
+    {t:0,u:.2,name:'Midcourse',text:'The reentry vehicle coasts along an unpowered arc through space, climbing to an apogee of roughly 1,200 km. This is most of the flight time.',sub:1},
+    {t:0,u:.88,name:'Reentry',text:'The reentry vehicle dives back into the atmosphere at hypersonic speed, its heat shield glowing. Launch to arrival takes about 30 minutes.',sub:1}
+  ]
+};
+
+
+/* ---------- audio: synthesized sfx + voice ---------- */
+const AU={on:true,ctx:null,out:null,nbuf:null,lastReady:false,voice:null,
+  init(){try{if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=this.ctx=new C();
+      const comp=c.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=5;this.out=c.createGain();this.out.gain.value=this.on?.85:0;this.out.connect(comp);comp.connect(c.destination);
+      const len=c.sampleRate*2,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;this.nbuf=b;}
+    if(this.ctx.state!=='running')this.ctx.resume().then(syncSound,()=>{});}catch(e){}syncSound();},
+  ready(){return!!(this.on&&this.ctx&&this.ctx.state==='running');},
+  setOn(v){this.on=v;try{localStorage.setItem('triad-sound',v?'1':'0');}catch(e){}
+    if(this.ctx)this.out.gain.setTargetAtTime(v?.85:0,this.ctx.currentTime,.05);if(!v)this.hush();else this.init();syncSound();},
+  hush(){try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}},
+  src(){const n=this.ctx.createBufferSource();n.buffer=this.nbuf;n.loop=true;return n;},
+  env(g,t,a,peak,hold,rel){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+rel);},
+  tone(f,dur,type,vol,f2,delay){if(!this.ready())return;const c=this.ctx,t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();
+    o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);this.env(g,t,.005,vol||.2,dur*.45,dur*.55);o.connect(g);g.connect(this.out);o.start(t);o.stop(t+dur+.1);},
+  burst(dur,vol,type,f0,f1,q,delay,att){if(!this.ready())return;const c=this.ctx,t=c.currentTime+(delay||0),n=this.src(),fl=c.createBiquadFilter(),g=c.createGain();
+    fl.type=type||'lowpass';fl.frequency.setValueAtTime(f0,t);if(f1)fl.frequency.exponentialRampToValueAtTime(f1,t+dur);fl.Q.value=q||.7;this.env(g,t,att||.01,vol,dur*.3,dur*.7);
+    n.connect(fl);fl.connect(g);g.connect(this.out);n.start(t,Math.random());n.stop(t+dur+.1);},
+  engine(){const c=this.ctx,n=this.src(),fl=c.createBiquadFilter(),g=c.createGain(),o=c.createOscillator(),ofl=c.createBiquadFilter(),og=c.createGain();
+    fl.type='lowpass';fl.frequency.value=600;fl.Q.value=.9;g.gain.value=0;o.type='sawtooth';o.frequency.value=38;ofl.type='lowpass';ofl.frequency.value=130;og.gain.value=0;
+    n.connect(fl);fl.connect(g);g.connect(this.out);o.connect(ofl);ofl.connect(og);og.connect(this.out);n.start();o.start();
+    return{set:(lvl,f,low)=>{const t=c.currentTime;g.gain.setTargetAtTime(lvl*.55,t,.12);og.gain.setTargetAtTime(lvl*(low==null?.25:low),t,.12);fl.frequency.setTargetAtTime(f*(.92+Math.random()*.16),t,.05);}};},
+  say(text,pitch){if(!this.ready()||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(text);u.rate=1.08;u.pitch=pitch||.9;u.volume=1;
+    if(!this.voice){const vs=speechSynthesis.getVoices();this.voice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Daniel|Alex|Guy|Aaron|Fred/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null;}
+    if(this.voice)u.voice=this.voice;speechSynthesis.speak(u);}catch(e){}}
+};
+try{AU.on=localStorage.getItem('triad-sound')!=='0';}catch(e){}
+if(window.speechSynthesis)try{speechSynthesis.onvoiceschanged=()=>{AU.voice=null;};}catch(e){}
+const SFX={
+  klaxon(){for(let i=0;i<3;i++)AU.tone(420,.42,'sawtooth',.07,640,i*.5);},
+  beep(){AU.tone(1050,.12,'square',.05);},
+  go(){AU.tone(1400,.55,'square',.06);AU.tone(700,.55,'square',.035);},
+  tick(){AU.tone(1500,.05,'square',.035);},
+  radio(){AU.burst(.13,.06,'bandpass',2300,1500,4);},
+  hatch(){AU.burst(1.2,.12,'bandpass',220,150,5,0,.15);AU.tone(90,.25,'square',.08,55,1.25);},
+  eject(){AU.tone(70,.9,'sine',.5,28);AU.burst(1.8,.35,'lowpass',180,1400,1,0,.05);AU.burst(2.2,.12,'bandpass',600,300,2,.4);},
+  splash(){AU.burst(1.4,.3,'highpass',900,500,.7);AU.burst(1,.2,'lowpass',400,200,1);},
+  ignite(){AU.burst(.7,.5,'lowpass',2600,400,.8);AU.tone(55,.9,'sine',.4,32);},
+  clunk(){AU.tone(130,.12,'square',.1,60);AU.burst(.15,.14,'highpass',2500,1500,1);AU.burst(.5,.18,'lowpass',800,200,1,.05);},
+  pop(){AU.burst(.25,.14,'bandpass',1200,600,2);},
+  door(){AU.burst(1.9,.18,'bandpass',260,170,6,0,.25);AU.tone(48,1.8,'sawtooth',.05,52);AU.tone(80,.3,'square',.1,50,1.8);},
+  keys(){AU.tone(2000,.03,'square',.07);AU.tone(1800,.03,'square',.07,null,.06);AU.tone(260,.1,'square',.06,null,.12);},
+  chirp(){[1800,2300,2800].forEach((f,i)=>AU.tone(f,.06,'sine',.05,null,i*.07));},
+  ping(){AU.tone(1250,1.1,'sine',.07);AU.tone(1250,.8,'sine',.025,null,.42);},
+  boom(){AU.burst(2.6,.45,'lowpass',260,55,1,0,.02);AU.tone(42,1.8,'sine',.38,22);},
+  rwr(){AU.tone(1150,.05,'square',.03);AU.tone(1150,.05,'square',.03,null,.09);},
+  jam(){AU.burst(.35,.05,'bandpass',1400+Math.random()*1800,null,3);},
+  release(){AU.tone(110,.15,'square',.12,50);AU.burst(.35,.18,'lowpass',1200,200,1);},
+  bay(){AU.burst(.8,.12,'bandpass',300,200,5,0,.08);AU.tone(70,.2,'square',.06,45,.75);},
+  whistle(){AU.tone(1700,3.6,'sine',.045,420);}
+};
+const PITCH={'CAPTAIN':.78,'WEAPONS OFFICER':1,'CREW COMMANDER':.8,'DEPUTY':1.05,'PILOT':.85,'NAVIGATOR':1.05,'MISSION COMMANDER':1,'SPACE OPS':1.1,'RADAR':.95,'COMMAND':.75};
+function syncSound(){document.querySelectorAll('.snd').forEach(b=>{b.textContent=!AU.on?'🔇 Sound off':AU.ready()?'🔊 Sound on':'🔈 Tap for sound';b.classList.toggle('on',AU.ready());});}
+document.addEventListener('pointerdown',()=>{AU.lastReady=AU.ready();if(AU.on)AU.init();},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.snd');if(!b)return;if(!AU.on)AU.setOn(true);else if(!AU.lastReady)AU.init();else AU.setOn(false);});
+function addComm(box,who,text,speak){if(!box)return;const d=document.createElement('div'),sp=document.createElement('span');sp.textContent=who;d.appendChild(sp);d.appendChild(document.createTextNode(text));d._t=performance.now();box.appendChild(d);
+  while(box.children.length>3)box.firstChild.remove();if(speak&&AU.ready()){SFX.radio();AU.say(text,PITCH[who]);}}
+function pruneComms(box){if(!box)return;const now=performance.now();for(const c of[...box.children])if(now-c._t>6500)c.remove();}
+const fmtMS=s=>{const a=Math.floor(Math.abs(s)),m=Math.floor(a/60);return String(m).padStart(2,'0')+':'+String(a%60).padStart(2,'0');};
+function missionSec(cfg,t){if(t<cfg.t0)return t-cfg.t0;if(t<cfg.boostEnd)return(t-cfg.t0)/(cfg.boostEnd-cfg.t0)*180;
+  if(t<cfg.trajStart)return 180+(t-cfg.boostEnd)/(cfg.trajStart-cfg.boostEnd)*10;return 190+(uAt(cfg,t)-.07)/.93*(cfg.flightSec-190);}
+function engineLevel(cfg,t){
+  if(t>=cfg.trajStart-.3){const u=uAt(cfg,t);return u>.88&&u<1?{lvl:.32*(1-sstep(.97,1,u)),f:2400,low:.05}:{lvl:0,f:500};}
+  if(!burningAt(cfg,t))return{lvl:0,f:400};
+  const f=cfg.flight(t),alt=Math.max(0,f.y);let lvl=clamp(1.05-alt/7000,.2,1);if(cfg.id==='icbm'&&f.y<20)lvl=1.25;
+  return{lvl,f:lerp(950,380,clamp(alt/6000,0,1))};}
+function reticle(ctx,x,y,t,col,r){r=r||10;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke();
+  for(let k=0;k<4;k++){const a=t*1.4+k*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*(r+3),y+Math.sin(a)*(r+3));ctx.lineTo(x+Math.cos(a)*(r+9),y+Math.sin(a)*(r+9));ctx.stroke();}
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,1.6,0,7);ctx.fill();ctx.restore();}
+
+/* ---------- player ---------- */
+const TEMPLATE=`<div class="main"><div class="screen"><canvas role="img"></canvas>
+<span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+<div class="hud tl">Phase<b class="h-phase">—</b></div><div class="hud tr">Mission clock<b class="h-clock">T−00:00</b><span class="tot">Time on target<b class="h-tot">—</b></span></div><div class="comms top"></div><div class="count"></div>
+<div class="hud bl">Schematic · not to scale · time compressed</div>
+<button class="bigplay">▶ Play launch</button></div>
+<div class="bar"><button class="btn play" aria-label="Play or pause">▶ Play</button><button class="btn restart" aria-label="Restart" title="Restart">↺</button>
+<div class="scrub"><div class="track"><div class="fill"></div></div><div class="ticks"></div><div class="knob"></div><input type="range" min="0" max="1000" value="0" aria-label="Timeline"></div>
+<div class="speeds"><button class="btn" data-s="0.5">½×</button><button class="btn on" data-s="1">1×</button><button class="btn" data-s="2">2×</button></div><button class="btn snd" type="button">🔈 Tap for sound</button></div>
+<div class="caption"><div class="cap-step"></div><h3 class="cap-title"></h3><p class="cap-text"></p></div></div>
+<aside class="phases"><h4>Launch sequence</h4><ol></ol></aside>`;
+
+class Player{
+  constructor(root,cfg){
+    this.cfg=cfg;this.t=0;this.playing=false;this.speed=1;this.parts=[];this.visible=false;this.dirty=true;this.pi=-1;this.auto=false;
+    buildFlight(cfg);
+    cfg.phases.forEach(p=>{if(p.u)p.t=tAtU(cfg,p.u);});
+    for(const c of cfg.cues.concat(cfg.countdown))if(c.u!=null)c.t=tAtU(cfg,c.u);
+    root.innerHTML=TEMPLATE;const q=s=>root.querySelector(s);
+    this.canvas=q('canvas');this.ctx=this.canvas.getContext('2d');
+    this.canvas.setAttribute('aria-label',cfg.id==='slbm'?'Animation of a Trident II missile launching from a submerged submarine':'Animation of a Minuteman III missile launching from an underground silo');
+    Object.assign(this,{elPlay:q('.play'),elBig:q('.bigplay'),elFill:q('.fill'),elKnob:q('.knob'),elRange:q('input'),elPhase:q('.h-phase'),elClock:q('.h-clock'),
+      elStep:q('.cap-step'),elBl:q('.hud.bl'),elTot:q('.h-tot'),elComms:q('.comms'),elCount:q('.count'),elTitle:q('.cap-title'),elText:q('.cap-text')});
+    const ol=q('ol'),ticks=q('.ticks');
+    this.items=cfg.phases.map((p,i)=>{const li=document.createElement('li');if(p.sub)li.className='sub';
+      li.innerHTML=`<button><span class="n">${String(i+1).padStart(2,'0')}</span><span>${p.name}</span><span class="tm">${p.t.toFixed(1)}s</span></button>`;
+      li.firstChild.onclick=()=>{this.seek(p.t+.02);this.play();};ol.appendChild(li);
+      const tk=document.createElement('span');tk.style.left=(p.t/cfg.dur*100)+'%';ticks.appendChild(tk);return li;});
+    this.elPlay.onclick=()=>this.playing?this.pause():this.play();
+    this.elBig.onclick=()=>this.play();
+    q('.restart').onclick=()=>{this.seek(0);this.play();};
+    this.elRange.oninput=()=>{this.seek(this.elRange.value/1000*cfg.dur,2);};
+    this.elRange.onchange=()=>{this.seek(this.elRange.value/1000*cfg.dur,6);};
+    root.querySelectorAll('.speeds .btn').forEach(b=>b.onclick=()=>{this.speed=+b.dataset.s;root.querySelectorAll('.speeds .btn').forEach(x=>x.classList.toggle('on',x===b));});
+    this.resize();new ResizeObserver(()=>{this.resize();this.dirty=true;}).observe(this.canvas);
+    new IntersectionObserver(es=>{for(const e of es){this.visible=e.isIntersecting;
+      if(e.intersectionRatio>=.5&&!this.auto&&!reduceMotion){this.auto=true;this.play();}
+      if(!e.isIntersecting&&this.playing)this.pause();}},{threshold:[0,.5]}).observe(this.canvas);
+    this.ui();
+  }
+  resize(){const dpr=Math.min(2,window.devicePixelRatio||1),w=this.canvas.clientWidth||W;this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(w*dpr*H/W);this.base=this.canvas.width/W;}
+  add=p=>{p.age=0;if(this.parts.length>3600)this.parts.shift();this.parts.push(p);};
+  update(t0,t1,dt,live){stepParts(this.parts,dt);if(t1<this.cfg.trajStart+1)this.cfg.spawn(t0,t1,dt,this.add);if(live)this.cue(t0,t1,dt);}
+  cue(t0,t1,dt){const cfg=this.cfg,snd=AU.ready();
+    for(const c of cfg.cues)if(t0<c.t&&c.t<=t1){if(c.sfx&&snd)SFX[c.sfx]();if(c.say)addComm(this.elComms,c.who,c.say,this.speed===1);}
+    if(snd)for(const c of cfg.countdown)if(t0<c.t&&c.t<=t1)(c.go?SFX.go:c.red?()=>{}:SFX.beep)();
+    const r0=tAtU(cfg,.88),r1=tAtU(cfg,1);
+    if(t1>r0&&t1<r1){this.bp=(this.bp||0)-dt;if(this.bp<=0){if(snd)SFX.tick();this.bp=lerp(.45,.08,(t1-r0)/(r1-r0));}}}
+  seek(t,pre){t=clamp(t,0,this.cfg.dur);this.parts=[];this.elComms.innerHTML='';AU.hush();this.bp=0;const st=1/30;let tt=Math.max(0,t-(pre==null?6:pre));
+    while(tt<t-1e-6){const n=Math.min(t,tt+st);this.update(tt,n,n-tt);tt=n;}this.t=t;this.dirty=true;this.ui();}
+  play(){if(this.t>=this.cfg.dur-.01)this.seek(0);this.playing=true;this.ui();}
+  pause(){this.playing=false;AU.hush();this.ui();}
+  frame(dt){
+    if(this.playing){const d=dt*this.speed,t0=this.t;this.t=Math.min(this.cfg.dur,this.t+d);this.update(t0,this.t,d,true);if(this.t>=this.cfg.dur){this.playing=false;}this.ui();}
+    if(AU.ready()){if(!this.eng)this.eng=AU.engine();const e=this.playing&&this.visible?engineLevel(this.cfg,this.t):{lvl:0,f:400};this.eng.set(e.lvl,e.f,e.low);}
+    pruneComms(this.elComms);
+    if(this.visible&&(this.playing||this.dirty)){this.render();this.dirty=false;}
+  }
+  ui(){
+    const cfg=this.cfg,f=this.t/cfg.dur;this.elFill.style.width=(f*100)+'%';this.elKnob.style.left=(f*100)+'%';
+    if(document.activeElement!==this.elRange)this.elRange.value=Math.round(f*1000);
+    this.elPlay.textContent=this.playing?'❚❚ Pause':'▶ Play';
+    const ended=this.t>=cfg.dur-.01;this.elBig.classList.toggle('hide',this.playing||(this.t>0&&!ended));
+    this.elBig.textContent=ended?'↺ Replay launch':'▶ Play launch';
+    this.elBl.style.opacity=this.t>cfg.trajStart-.3?0:1;
+    const m=missionSec(cfg,this.t);this.elClock.textContent=m<0?'T−'+fmtMS(Math.ceil(-m-1e-6)):'T+'+fmtMS(m);
+    const rem=cfg.flightSec-m;this.elTot.textContent=rem<=0?'ON TARGET':'T−'+fmtMS(rem);this.elTot.classList.toggle('blink',rem>0&&rem<120);
+    let cd=null;for(const c of cfg.countdown)if(this.t>=c.t&&this.t<c.t+(c.hold||.85))cd=c;
+    if(cd!==this.cd){this.cd=cd;this.elCount.textContent=cd?cd.txt:'';this.elCount.className='count'+(cd?' show'+(cd.go?' go':'')+(cd.red?' red':''):'');}
+    let pi=0;cfg.phases.forEach((p,i)=>{if(this.t>=p.t)pi=i;});
+    if(pi!==this.pi){this.pi=pi;const p=cfg.phases[pi];this.elPhase.textContent=p.name;
+      this.elStep.textContent=`Step ${pi+1} / ${cfg.phases.length}`;this.elTitle.textContent=p.name;this.elText.textContent=p.text;
+      this.items.forEach((li,i)=>{li.classList.toggle('active',i===pi);li.classList.toggle('done',i<pi);});}
+  }
+  render(){
+    const cfg=this.cfg,ctx=this.ctx,b=this.base,t=this.t;
+    const tv=sstep(cfg.trajStart-.5,cfg.trajStart+.7,t);
+    if(tv<1){
+      const st=mstate(cfg,t),cam=st.cam;
+      ctx.setTransform(b,0,0,b,0,0);ctx.globalAlpha=1;
+      drawSky(ctx,cam,H/2+cam.y*cam.zoom);
+      ctx.setTransform(b*cam.zoom,0,0,-b*cam.zoom,b*(W/2-cam.x*cam.zoom),b*(H/2+cam.y*cam.zoom));
+      const vb={xL:cam.x-W/2/cam.zoom,xR:cam.x+W/2/cam.zoom,yB:cam.y-H/2/cam.zoom,yT:cam.y+H/2/cam.zoom};
+      cfg.env(ctx,t,vb,cam,'back');
+      drawParts(ctx,this.parts,false);
+      drawDebris(ctx,cfg,t);
+      drawMissile(ctx,cfg.M,st,t);
+      drawParts(ctx,this.parts,true);
+      cfg.env(ctx,t,vb,cam,'front');
+      ctx.setTransform(b,0,0,b,0,0);
+      cfg.labels(ctx,t,cam);
+    }
+    if(tv>0){ctx.setTransform(b,0,0,b,0,0);ctx.globalAlpha=tv;drawTraj(ctx,cfg,t);ctx.globalAlpha=1;}
+  }
+}
+
+/* ---------- multi-domain scene (hypersonics, LEO, data centers, UUV, UAV) ---------- */
+const MDR=2400,MDEY=470+MDR,SHORE=360,RADX=700,REFF=MDR/2.2,LOOP=22,BT=[2,14],HT=[2.6,15.6];
+const mod=(a,n)=>((a%n)+n)%n;
+const surfY=x=>{const d=x-500;return MDEY-Math.sqrt(MDR*MDR-d*d);};
+const pol=(h,th)=>[500+(MDR+h)*Math.sin(th),MDEY-(MDR+h)*Math.cos(th)];
+const ballPt=u=>{const x=lerp(110,880,u);return[x,surfY(x)-360*Math.pow(Math.max(0,Math.sin(Math.PI*u)),.85)];};
+const hgvH=u=>{if(u<.1)return 78*sstep(0,.1,u);if(u<.2)return lerp(78,26,sstep(.1,.2,u));return(26+5*Math.sin((u-.2)*40))*(1-sstep(.86,1,u));};
+const hgvPt=u=>{const x=lerp(130,870,u);return[x,surfY(x)-hgvH(u)];};
+const radarSees=(x,y)=>{const h=surfY(x)-y,d=x-RADX;return h>d*d/(2*REFF)+2;};
+const SATS={trk:{h:150,n:5,sp:.11,w:.011,ph:.03},tpt:{h:182,n:6,sp:.085,w:.0125,ph:0}};
+function satList(kind,t){const s=SATS[kind],S=s.n*s.sp,out=[];for(let i=0;i<s.n;i++){const th=mod(s.ph+i*s.sp+s.w*t,S)-S/2;const[x,y]=pol(s.h,th);out.push({x,y,th});}return out.sort((a,b)=>a.th-b.th);}
+const dcPos=t=>pol(226,mod(.12+.0035*t,.4)-.2);
+const GSX=230;
+function heads(tt){const r=[];
+  if(tt>=BT[0]&&tt<=BT[1]){const u=(tt-BT[0])/(BT[1]-BT[0]);const[x,y]=ballPt(u);r.push({id:'b',x,y,u});}
+  if(tt>=HT[0]&&tt<=HT[1]){const u=(tt-HT[0])/(HT[1]-HT[0]);const[x,y]=hgvPt(u);r.push({id:'h',x,y,u});}
+  return r;}
+function satSees(sats,o){return sats.find(s=>Math.abs(s.x-o.x)<170);}
+
+class MultiDomain{
+  constructor(root){
+    this.root=root;this.canvas=root.querySelector('canvas');this.ctx=this.canvas.getContext('2d');this.t=reduceMotion?9:0;this.visible=false;this.dirty=true;this.loopIdx=-1;
+    this.on={hyp:1,leo:1,dc:1,uav:1,uuv:1};
+    root.querySelectorAll('.chip input').forEach(i=>{i.onchange=()=>{this.on[i.value]=i.checked?1:0;i.parentElement.classList.toggle('off',!i.checked);this.loopIdx=-1;this.dirty=true;};});
+    this.ol=root.querySelector('.md-log ol');this.elClock=root.querySelector('.md-clock');this.elComms=root.querySelector('.comms');this.prevTT=0;this.pk=0;
+    this.resize();new ResizeObserver(()=>{this.resize();this.dirty=true;}).observe(this.canvas);
+    new IntersectionObserver(es=>{for(const e of es)this.visible=e.isIntersecting;},{threshold:0}).observe(this.canvas);
+  }
+  resize(){const dpr=Math.min(2,window.devicePixelRatio||1),w=this.canvas.clientWidth||W;this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(w*dpr*H/W);this.base=this.canvas.width/W;}
+  buildLog(t0){
+    const ev=[],on=this.on;
+    if(on.hyp){ev.push({tt:BT[0],txt:'Ballistic missile launches',sfx:'ignite'},{tt:HT[0],txt:'Hypersonic glide vehicle launches',sfx:'ignite'});
+      const first={};
+      for(let tt=0;tt<=LOOP;tt+=.05){const sats=on.leo?satList('trk',t0+tt):[];
+        for(const o of heads(tt)){
+          if(on.leo&&!first['s'+o.id]&&satSees(sats,o))first['s'+o.id]=tt;
+          if(!first['r'+o.id]&&radarSees(o.x,o.y))first['r'+o.id]=tt;}}
+      if(first.sb!=null)ev.push({tt:first.sb+.05,txt:'LEO tracking satellite sees booster plume (infrared)',sfx:'chirp',who:'SPACE OPS',say:'Launch detected. Ballistic.'});
+      if(first.sh!=null)ev.push({tt:first.sh+1.4,txt:'Tracking layer picks up the hypersonic glider',sfx:'chirp',who:'SPACE OPS',say:'Second launch. Hypersonic glider.'});
+      if(on.dc&&on.leo&&first.sb!=null)ev.push({tt:Math.min(first.sb,first.sh??99)+3.4,txt:'Orbital data center fuses tracks, relays to ground',sfx:'chirp',who:'SPACE OPS',say:'Tracks fused in orbit. Relaying.'});
+      if(first.rb!=null)ev.push({tt:Math.max(first.rb,5.6),txt:'Ship radar acquires ballistic warhead',sfx:'klaxon',who:'RADAR',say:'Radar contact. Ballistic, inbound.'});
+      if(first.rh!=null)ev.push({tt:first.rh,txt:`Ship radar finally acquires glider, ${(first.rh-(first.rb??first.rh)).toFixed(1)}s later`,sfx:'klaxon',who:'RADAR',say:'New contact. Hypersonic. Low and fast.'});
+      ev.push({tt:BT[1],txt:'Ballistic warhead arrives',sfx:'boom',who:'COMMAND',say:'Impact. Ballistic.'},{tt:HT[1],txt:'Glide vehicle arrives',sfx:'boom'});}
+    else ev.push({tt:0,txt:'Turn on "Hypersonic vs ballistic" to run the engagement'});
+    ev.sort((a,b)=>a.tt-b.tt);this.events=ev;
+    this.ol.innerHTML=ev.map((e,i)=>`<li><button tabindex="-1"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${e.txt}</span><span class="tm">${e.tt.toFixed(1)}s</span></button></li>`).join('');
+    this.lis=[...this.ol.children];
+  }
+  frame(dt){
+    if(!this.visible)return;
+    if(!reduceMotion)this.t+=dt;else if(!this.dirty)return;
+    const li=Math.floor(this.t/LOOP);if(li!==this.loopIdx){this.loopIdx=li;this.buildLog(li*LOOP);}
+    const tt=mod(this.t,LOOP),snd=AU.ready();
+    if(!reduceMotion){if(tt>=this.prevTT)for(const e of this.events)if(this.prevTT<e.tt&&e.tt<=tt){if(e.sfx&&snd)SFX[e.sfx]();if(e.say)addComm(this.elComms,e.who,e.say,true);}
+      const pk=Math.floor(this.t/2.5);if(pk!==this.pk){this.pk=pk;if(this.on.uuv&&snd)SFX.ping();}
+      if(snd&&this.on.hyp&&tt>this.prevTT){const r0=BT[1]-3,r1=HT[1];if(tt>r0&&tt<r1){this.bp=(this.bp||0)-dt;if(this.bp<=0){SFX.tick();this.bp=.35;}}}}
+    this.prevTT=tt;pruneComms(this.elComms);this.lis.forEach((l,i)=>{const e=this.events[i],nx=this.events[i+1];l.classList.toggle('done',tt>=e.tt);l.classList.toggle('active',tt>=e.tt&&(!nx||tt<nx.tt));});
+    this.elClock.textContent='T+'+tt.toFixed(1).padStart(4,'0')+'s';
+    this.render();this.dirty=false;
+  }
+  render(){
+    const ctx=this.ctx,b=this.base,t=this.t,tt=mod(t,LOOP),on=this.on;
+    ctx.setTransform(b,0,0,b,0,0);ctx.lineDashOffset=0;
+    ctx.fillStyle='#02050b';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';for(const s of STARS){ctx.globalAlpha=s.a*.7;ctx.fillRect(s.x,s.y,s.r,s.r);}ctx.globalAlpha=1;
+    const tag=(x,y,txt,col,al)=>{ctx.font='500 10.5px "IBM Plex Mono", monospace';ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.fillStyle=col||'rgba(214,230,246,.8)';ctx.fillText(txt,x,y);};
+    // LEO shell
+    if(on.leo||on.dc){ctx.strokeStyle='rgba(105,210,255,.045)';ctx.lineWidth=110;ctx.beginPath();ctx.arc(500,MDEY,MDR+190,-Math.PI/2-.3,-Math.PI/2+.3);ctx.stroke();
+      tag(16,surfY(16)-262,'LOW EARTH ORBIT · ~300–2,000 KM','rgba(105,210,255,.55)');}
+    // atmosphere + earth
+    const ag=ctx.createRadialGradient(500,MDEY,MDR-3,500,MDEY,MDR+60);ag.addColorStop(0,'rgba(90,170,255,.5)');ag.addColorStop(.3,'rgba(60,130,230,.14)');ag.addColorStop(1,'rgba(40,100,200,0)');
+    ctx.fillStyle=ag;ctx.beginPath();ctx.arc(500,MDEY,MDR+60,0,7);ctx.fill();
+    const lg=ctx.createLinearGradient(0,465,0,H);lg.addColorStop(0,'#24361f');lg.addColorStop(1,'#0a120b');
+    ctx.fillStyle=lg;ctx.beginPath();ctx.arc(500,MDEY,MDR,0,7);ctx.fill();
+    ctx.save();ctx.beginPath();ctx.arc(500,MDEY,MDR,0,7);ctx.clip();
+    const og=ctx.createLinearGradient(0,465,0,H);og.addColorStop(0,'#0f4566');og.addColorStop(1,'#03111d');
+    ctx.fillStyle=og;ctx.beginPath();ctx.moveTo(SHORE,surfY(SHORE));ctx.lineTo(SHORE+40,H);ctx.lineTo(W,H);ctx.lineTo(W,0);ctx.lineTo(SHORE,0);ctx.fill();
+    if(on.uuv){const ux=SHORE+70+mod(t*10,460),uy=surfY(ux)+24;
+      for(let k=0;k<2;k++){const ph=mod(t+k*1.25,2.5),r=ph*34;ctx.strokeStyle='rgba(105,210,255,'+(.5*(1-ph/2.5))+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(ux,uy,r,0,7);ctx.stroke();}
+      ctx.fillStyle='#c6ced6';ctx.beginPath();ctx.ellipse(ux,uy,16,3.2,0,0,7);ctx.fill();ctx.fillStyle='#8c969f';ctx.fillRect(ux-4,uy-5.5,6,3);ctx.beginPath();ctx.moveTo(ux-15,uy);ctx.lineTo(ux-21,uy-4);ctx.lineTo(ux-21,uy+4);ctx.fill();
+      ctx.restore();ctx.save();tag(ux,uy+15,'UUV · XLUUV','rgba(105,210,255,.9)','center');}
+    ctx.restore();
+    ctx.strokeStyle='rgba(150,210,240,.5)';ctx.lineWidth=1;ctx.beginPath();for(let x=SHORE;x<=W;x+=10){const y=surfY(x);x===SHORE?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+    // ground station
+    const gsy=surfY(GSX);ctx.strokeStyle='#c6ced6';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(GSX,gsy);ctx.lineTo(GSX,gsy-8);ctx.stroke();
+    ctx.beginPath();ctx.arc(GSX+2,gsy-12,7,Math.PI*.65,Math.PI*1.65);ctx.stroke();tag(GSX,gsy+12,'GROUND STATION','rgba(214,230,246,.6)','center');
+
+    const sats=on.leo?satList('trk',t):[],tpts=on.leo?satList('tpt',t):[],[dcx,dcy]=dcPos(t);
+    const hs=on.hyp?heads(tt):[];
+    // hypersonic vs ballistic
+    if(on.hyp){
+      ctx.strokeStyle='rgba(126,224,161,.35)';ctx.setLineDash([3,5]);ctx.lineWidth=1;ctx.beginPath();let st=false;
+      for(let x=RADX-420;x<=W;x+=6){const d=x-RADX,h=d*d/(2*REFF);if(h>330){st=false;continue;}const y=surfY(x)-h;st?ctx.lineTo(x,y):ctx.moveTo(x,y);st=true;}ctx.stroke();ctx.setLineDash([]);
+      {const x=RADX-330,y=surfY(x)-330*330/(2*REFF);tag(x-6,y-10,'RADAR HORIZON','rgba(126,224,161,.65)','right');}
+      const ry=surfY(RADX);ctx.fillStyle='#8a939c';ctx.beginPath();ctx.moveTo(RADX-22,ry-5);ctx.lineTo(RADX+22,ry-5);ctx.lineTo(RADX+17,ry+1);ctx.lineTo(RADX-18,ry+1);ctx.fill();
+      ctx.fillRect(RADX-6,ry-11,12,6);ctx.fillRect(RADX-1,ry-18,2,8);const rot=Math.cos(t*3)*6;ctx.fillRect(RADX-Math.abs(rot),ry-19,Math.abs(rot)*2,2);
+      tag(RADX,ry+12,'SHIP RADAR','rgba(126,224,161,.85)','center');
+      const fade=1-sstep(17,20,tt);
+      const trail=(fn,u,c1,c2,uSplit,w)=>{ctx.lineWidth=w;const n=Math.ceil(u*120);if(n<1)return;ctx.beginPath();for(let i=0;i<=n;i++){const uu=u*i/n,[x,y]=fn(uu);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);if(Math.abs(uu-uSplit)<u/n&&i>0){ctx.strokeStyle=c1;ctx.stroke();ctx.beginPath();ctx.moveTo(x,y);}}ctx.strokeStyle=u>uSplit?c2:c1;ctx.stroke();};
+      ctx.globalAlpha=fade;
+      if(tt>BT[0]){const u=Math.min(1,(tt-BT[0])/(BT[1]-BT[0]));ctx.setLineDash([4,4]);trail(ballPt,u,'rgba(255,178,74,.9)','rgba(230,236,245,.55)',.08,1.4);ctx.setLineDash([]);}
+      if(tt>HT[0]){const u=Math.min(1,(tt-HT[0])/(HT[1]-HT[0]));trail(hgvPt,u,'rgba(255,178,74,.9)','rgba(255,91,79,.85)',.1,1.8);}
+      ctx.globalAlpha=1;
+      {const tx=875,ty=surfY(tx)-2,rb=(BT[1]-tt)*60,rh=(HT[1]-tt)*60;reticle(ctx,tx,ty,t,'rgba(255,91,79,.9)',9);
+        ctx.textAlign='right';ctx.font='500 10.5px "IBM Plex Mono", monospace';ctx.fillStyle='rgba(214,230,246,.6)';ctx.fillText('TIME ON TARGET',W-24,30);
+        ctx.font='700 15px "IBM Plex Mono", monospace';
+        ctx.fillStyle=rb>0&&rb<120&&Math.floor(t*3)%2?'#fff':'rgba(235,240,250,.95)';ctx.fillText('BALLISTIC  '+(tt<BT[0]?'--:--':rb>0?'T−'+fmtMS(rb):'ON TARGET'),W-24,50);
+        ctx.fillStyle=rh>0&&rh<120&&Math.floor(t*3)%2?'#fff':'#ff6a4f';ctx.fillText('HYPERSONIC  '+(tt<HT[0]?'--:--':rh>0?'T−'+fmtMS(rh):'ON TARGET'),W-24,70);
+        tag(tx,ty+18,'TARGET AREA','#ff7a62','center');}
+      for(const[t1,fn]of[[BT[1],ballPt],[HT[1],hgvPt]]){const d=tt-t1;if(d>0&&d<2.5){const[x,y]=fn(1);ctx.strokeStyle='rgba(255,140,90,'+(1-d/2.5)+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,y,4+d*14,1.5+d*4,0,0,7);ctx.stroke();}}
+      for(const o of hs){const hot=o.id==='h'?1:(o.u<.08?1:0);
+        const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,hot?16:10);g.addColorStop(0,o.id==='h'?'rgba(255,140,70,.95)':'rgba(255,230,180,.9)');g.addColorStop(1,'rgba(255,100,40,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,hot?16:10,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(o.x,o.y,2.2,0,7);ctx.fill();
+        if(o.id==='b')tag(o.x+12,o.y-12,'BALLISTIC · HIGH ARC','rgba(235,240,250,.85)');else tag(o.x+10,o.y-16,'HYPERSONIC GLIDE · LOW, MANEUVERING','#ff7a62');
+        if(radarSees(o.x,o.y)){ctx.strokeStyle='rgba(126,224,161,.75)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(RADX,ry-18);ctx.lineTo(o.x,o.y);ctx.stroke();ctx.strokeRect(o.x-6,o.y-6,12,12);}
+        const s=on.leo&&satSees(sats,o);if(s){ctx.strokeStyle='rgba(255,178,74,.55)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(o.x,o.y);ctx.stroke();ctx.setLineDash([]);s.active=1;}}
+    }
+    // UAVs
+    if(on.uav){const cx=585,base=surfY(cx)-62,ph=t*.55,ux=cx+58*Math.cos(ph),uy=base+7*Math.sin(ph),dir=Math.sin(ph)>0?-1:1;
+      ctx.fillStyle='rgba(126,224,161,.07)';ctx.beginPath();ctx.moveTo(ux,uy+2);ctx.lineTo(ux-26,surfY(ux)+1);ctx.lineTo(ux+26,surfY(ux)+1);ctx.fill();
+      ctx.save();ctx.translate(ux,uy);ctx.scale(dir,1);ctx.fillStyle='#d2d8de';ctx.beginPath();ctx.ellipse(0,0,9,1.8,0,0,7);ctx.fill();ctx.fillRect(-2,-.6,4,1.2);
+      ctx.fillStyle='#9aa4ad';ctx.fillRect(-14,-.5,28*0.0+0,0);ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-12,-4);ctx.lineTo(-10,0);ctx.moveTo(-8,0);ctx.lineTo(-12,3);ctx.lineTo(-10,0);ctx.fill();
+      ctx.strokeStyle='#d2d8de';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-1,0);ctx.lineTo(-3,-5);ctx.moveTo(-1,0);ctx.lineTo(1,4);ctx.stroke();ctx.restore();
+      tag(cx,base-16,'UAV · MQ-9 LOITERING','rgba(126,224,161,.9)','center');
+      const jx=mod(t*75,1250)-120,jy=surfY(clamp(jx,0,W))-104;
+      ctx.fillStyle='#c6ced6';ctx.beginPath();ctx.moveTo(jx+9,jy);ctx.lineTo(jx-7,jy-4);ctx.lineTo(jx-4,jy);ctx.lineTo(jx-7,jy+4);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba(220,235,255,.25)';ctx.beginPath();ctx.moveTo(jx-6,jy);ctx.lineTo(jx-60,jy);ctx.stroke();
+      tag(jx,jy+12,'CCA · UNCREWED WINGMAN','rgba(214,230,246,.75)','center');
+      if(on.leo&&tpts.length){const s=tpts.reduce((a,c)=>Math.abs(c.x-ux)<Math.abs(a.x-ux)?c:a);ctx.strokeStyle='rgba(105,210,255,.25)';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(ux,uy);ctx.lineTo(s.x,s.y);ctx.stroke();ctx.setLineDash([]);}}
+    // LEO constellations
+    ctx.lineDashOffset=-t*30;
+    if(on.leo){
+      ctx.strokeStyle='rgba(105,210,255,.45)';ctx.lineWidth=1;ctx.setLineDash([3,4]);
+      for(let i=0;i<tpts.length-1;i++){ctx.beginPath();ctx.moveTo(tpts[i].x,tpts[i].y);ctx.lineTo(tpts[i+1].x,tpts[i+1].y);ctx.stroke();}ctx.setLineDash([]);
+      const sat=(s,c)=>{ctx.fillStyle='rgba(110,150,220,.95)';ctx.fillRect(s.x-11,s.y-1,7,2);ctx.fillRect(s.x+4,s.y-1,7,2);ctx.fillStyle=c;ctx.fillRect(s.x-3,s.y-2.5,6,5);};
+      tpts.forEach(s=>sat(s,'#69d2ff'));sats.forEach(s=>{sat(s,'#ffb24a');if(s.active){ctx.strokeStyle='rgba(255,178,74,.6)';ctx.beginPath();ctx.arc(s.x,s.y,7+Math.sin(t*8)*1.5,0,7);ctx.stroke();}});
+      const dx0=dcPos(t)[0],lt=tpts.filter(s=>s.x>140&&s.x<860).sort((a,b)=>Math.abs(b.x-dx0)-Math.abs(a.x-dx0))[0]||tpts[0],lk=sats.find(s=>s.x>640&&s.x<900)||sats[0];
+      if(lt)tag(lt.x,lt.y-12,'TRANSPORT LAYER · LASER MESH','rgba(105,210,255,.85)','center');
+      if(lk)tag(lk.x,lk.y+14,'TRACKING LAYER · INFRARED','rgba(255,178,74,.9)','center');}
+    // orbital data center
+    if(on.dc){const active=on.leo&&sats.some(s=>s.active);
+      if(active){ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(255,178,74,.6)';ctx.lineWidth=1.2;for(const s of sats.filter(s=>s.active)){ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(dcx,dcy);ctx.stroke();}ctx.setLineDash([]);}
+      ctx.setLineDash([4,5]);ctx.strokeStyle='rgba(105,210,255,'+(active?.7:.25)+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(dcx,dcy);ctx.lineTo(GSX+2,gsy-14);ctx.stroke();ctx.setLineDash([]);
+      const pr=active?14+Math.sin(t*6)*4:10;const g=ctx.createRadialGradient(dcx,dcy,0,dcx,dcy,pr*2);g.addColorStop(0,active?'rgba(105,210,255,.6)':'rgba(105,210,255,.25)');g.addColorStop(1,'rgba(105,210,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(dcx,dcy,pr*2,0,7);ctx.fill();
+      ctx.fillStyle='#1d3b66';ctx.fillRect(dcx-44,dcy-4,32,8);ctx.fillRect(dcx+12,dcy-4,32,8);
+      ctx.strokeStyle='rgba(140,180,240,.6)';ctx.lineWidth=.6;for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(dcx-44+k*8,dcy-4);ctx.lineTo(dcx-44+k*8,dcy+4);ctx.moveTo(dcx+12+k*8,dcy-4);ctx.lineTo(dcx+12+k*8,dcy+4);ctx.stroke();}
+      ctx.fillStyle='rgba(230,240,255,.55)';ctx.fillRect(dcx-7,dcy-17,14,9);ctx.fillRect(dcx-7,dcy+8,14,9);
+      ctx.fillStyle='#d6dde5';ctx.fillRect(dcx-10,dcy-8,20,16);ctx.fillStyle='#69d2ff';for(let k=0;k<3;k++)ctx.fillRect(dcx-7+k*5,dcy-4,3,(active&&Math.sin(t*10+k)>0)?8:3);
+      tag(dcx,dcy-28,'ORBITAL DATA CENTER',active?'#69d2ff':'rgba(105,210,255,.8)','center');
+      if(active)tag(dcx+50,dcy,'◂ FUSING TRACKS','rgba(105,210,255,.8)','left');}
+    ctx.lineDashOffset=0;
+    ctx.textAlign='right';ctx.font='500 10.5px "IBM Plex Mono", monospace';ctx.fillStyle='rgba(214,230,246,.38)';ctx.fillText('SCHEMATIC · ALTITUDES EXAGGERATED',W-22,H-14);
+  }
+}
+
+/* ---------- bomber strike missions ---------- */
+const ter=x=>470+7*Math.sin(x*.011)+4*Math.sin(x*.029+1.3);
+const TGX=880,SAMS=[600,790],SAMR=240;
+function bgSky(ctx,t){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(.62,'#1a2c48');g.addColorStop(1,'#4a4558');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#fff';for(const s of STARS){if(s.y<260){ctx.globalAlpha=s.a*.45*(1-s.y/260);ctx.fillRect(s.x,s.y,s.r,s.r);}}ctx.globalAlpha=1;
+  const rg=ctx.createRadialGradient(W*.15,470,0,W*.15,470,520);rg.addColorStop(0,'rgba(255,150,90,.22)');rg.addColorStop(1,'rgba(255,150,90,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#14202e';ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=10)ctx.lineTo(x,438+14*Math.sin(x*.007+2)+9*Math.sin(x*.021));ctx.lineTo(W,H);ctx.fill();
+}
+function bgGround(ctx){const g=ctx.createLinearGradient(0,455,0,H);g.addColorStop(0,'#2a3326');g.addColorStop(1,'#0d120c');ctx.fillStyle=g;
+  ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=6)ctx.lineTo(x,ter(x));ctx.lineTo(W,H);ctx.fill();}
+function drawSAM(ctx,t,x,state,tag){
+  const y=ter(x),jam=state==='jam',c=jam?'176,124,255':'255,90,70';
+  const flick=jam?(.5+.5*Math.random()):1;
+  ctx.fillStyle=`rgba(${c},${.055*flick})`;ctx.beginPath();ctx.arc(x,y,SAMR,Math.PI,0);ctx.fill();
+  ctx.strokeStyle=`rgba(${c},.4)`;ctx.setLineDash([4,6]);ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,SAMR,Math.PI,0);ctx.stroke();ctx.setLineDash([]);
+  const a=Math.PI+(Math.sin(t*1.2+x)*.5+.5)*Math.PI+(jam?(Math.random()-.5)*.6:0);
+  const sg=ctx.createLinearGradient(x,y,x+Math.cos(a)*SAMR,y+Math.sin(a)*SAMR);sg.addColorStop(0,`rgba(${c},.7)`);sg.addColorStop(1,`rgba(${c},0)`);
+  ctx.strokeStyle=sg;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+Math.cos(a)*SAMR,y+Math.sin(a)*SAMR);ctx.stroke();
+  ctx.fillStyle='#5a5f55';ctx.fillRect(x-9,y-5,18,5);ctx.fillRect(x+3,y-12,2,7);ctx.strokeStyle='#8a8f85';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x+4,y-14,4,Math.PI*.9,Math.PI*1.9);ctx.stroke();
+  tag(x,y+14,jam?'SAM SITE · JAMMED':'SAM SITE',jam?'#b07cff':'rgba(255,120,100,.85)','center');
+  return a;
+}
+function drawTarget(ctx,t,cfg,tag){
+  const y=ter(TGX);ctx.fillStyle='#1c2420';
+  for(const[dx,w,h]of[[-30,14,9],[-12,20,13],[12,12,7],[26,16,10]])ctx.fillRect(TGX+dx-w/2,y-h+1,w,h);
+  const tau=t-cfg.tImp;if(tau<0||tau>.2)reticle(ctx,TGX,y-8,t,'rgba(255,91,79,.9)',12);
+  const rem=(cfg.tImp-t)*cfg.tScale;
+  ctx.textAlign='right';ctx.font='600 11px "IBM Plex Mono", monospace';ctx.fillStyle='#ff7a62';ctx.fillText('TARGET AREA',TGX-26,y-52);
+  ctx.font='700 18px "IBM Plex Mono", monospace';ctx.fillStyle=rem>0&&rem<120&&Math.floor(t*3)%2?'#fff':'#ff5b4f';ctx.fillText(rem>0?'T−'+fmtMS(rem):'ON TARGET',TGX-26,y-33);
+}
+function drawImpact(ctx,t,cfg){const tau=t-cfg.tImp;if(tau<0||tau>5)return;const x=TGX,y=ter(TGX)-3;
+  if(tau<.3){ctx.fillStyle=`rgba(255,250,235,${.55*(1-tau/.3)})`;ctx.fillRect(0,0,W,H);}
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  if(tau<1.4){const r=lerp(18,120,Math.min(1,tau/.6)),a=1-tau/1.4;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,240,${a})`);g.addColorStop(.35,`rgba(255,190,90,${.8*a})`);g.addColorStop(1,'rgba(255,90,30,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+  ctx.restore();
+  for(let k=0;k<2;k++){const d=tau-k*.25;if(d<0)continue;ctx.strokeStyle=`rgba(255,220,190,${Math.max(0,.7-d*.18)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,y,14+d*110,4+d*16,0,0,7);ctx.stroke();}
+  for(let i=0;i<7;i++){const d=Math.max(0,tau-.2),rr=6+d*(10+i*2),yy=y-d*(14+i*6)-i*3,xx=x+(i-3)*d*7;ctx.fillStyle=`rgba(150,140,130,${Math.max(0,.45-d*.08)})`;ctx.beginPath();ctx.arc(xx,yy,rr,0,7);ctx.fill();}
+}
+function glB52(ctx,x,y,s,dir,a){ctx.save();ctx.globalAlpha=a==null?1:a;ctx.translate(x,y);ctx.scale(s*dir,s);
+  ctx.fillStyle='#c4cad0';ctx.beginPath();ctx.moveTo(-36,-2.4);ctx.lineTo(32,-2.4);ctx.quadraticCurveTo(39,-1.5,39,1);ctx.quadraticCurveTo(38,2.6,32,2.6);ctx.lineTo(-36,2.6);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-36,-2.2);ctx.lineTo(-27,-2.2);ctx.lineTo(-33,-17);ctx.lineTo(-38,-17);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#8f969d';ctx.beginPath();ctx.moveTo(-12,-2.4);ctx.lineTo(16,-2.4);ctx.lineTo(4,1);ctx.lineTo(-20,1);ctx.closePath();ctx.fill();
+  ctx.fillRect(-40,-3,10,1.4);
+  ctx.fillStyle='#6d747b';for(const ex of[-10,-1,8,17]){ctx.beginPath();ctx.ellipse(ex,4.2,3.4,1.3,0,0,7);ctx.fill();}
+  ctx.fillStyle='#1d242b';ctx.fillRect(31,-1.6,4,1.1);ctx.restore();}
+const B2PTS=[[36,0],[-22,48],[-28,46],[-20,32],[-28,20],[-20,10],[-26,0]],B21PTS=[[36,0],[-20,46],[-27,44],[-17,22],[-24,0]];
+function glWing(ctx,x,y,s,pts,col,bay){ctx.save();ctx.translate(x,y);ctx.scale(s,s*.3);ctx.beginPath();pts.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));
+  for(let i=pts.length-1;i>=0;i--)ctx.lineTo(pts[i][0],-pts[i][1]);ctx.closePath();
+  const g=ctx.createLinearGradient(0,-50,0,50);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(160,175,190,.5)';ctx.lineWidth=1/s*1.2;ctx.stroke();
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(4,-14,10,4);ctx.fillRect(4,10,10,4);ctx.restore();
+  if(bay>0){ctx.fillStyle='#3a4148';ctx.fillRect(x-8*s,y+2,7*s,bay*4*s);ctx.fillRect(x+1*s,y+2,7*s,bay*4*s);}}
+function glJet(ctx,x,y,s,ang){ctx.save();ctx.translate(x,y);ctx.rotate(ang||0);ctx.scale(s,s);ctx.fillStyle='#b9c1c9';ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-7,-4.5);ctx.lineTo(-4,0);ctx.lineTo(-7,4.5);ctx.closePath();ctx.fill();ctx.restore();}
+function glCM(ctx,x,y,ang,wings,eng,t){ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+  if(eng){ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,170,80,${.6+.3*Math.random()})`;ctx.beginPath();ctx.ellipse(-10,0,3+Math.random()*2,1.3,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}
+  ctx.fillStyle='#d6dbe0';ctx.beginPath();ctx.moveTo(9,0);ctx.quadraticCurveTo(8,-1.4,5,-1.4);ctx.lineTo(-8,-1.4);ctx.lineTo(-8,1.4);ctx.lineTo(5,1.4);ctx.quadraticCurveTo(8,1.4,9,0);ctx.fill();
+  if(wings>0){ctx.fillStyle='#9aa2aa';ctx.beginPath();ctx.moveTo(1,0);ctx.lineTo(-3-4*wings,-1-5*wings*.4);ctx.lineTo(-4,0);ctx.fill();ctx.fillRect(-8,-3*wings,2,3*wings);}ctx.restore();}
+function glBomb(ctx,x,y,ang){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle='#cfd5da';ctx.beginPath();ctx.ellipse(0,0,6,1.9,0,0,7);ctx.fill();
+  ctx.fillStyle='#8b939b';ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(-8,-3);ctx.lineTo(-7,0);ctx.lineTo(-8,3);ctx.fill();ctx.restore();}
+function pathAng(fn,t){const[a,b]=fn(t-.04),[c,d]=fn(t);return Math.atan2(d-b,c-a);}
+
+const B52={key:'b52',dur:23,tRel:6,tImp:19.5,tScale:240,
+  bomber:t=>[-90+58*t,150],
+  missile(t){const tau=t-6;if(tau<.9)return[258+58*tau,158+45*tau*tau];const sN=clamp((t-6.9)/(19.5-6.9),0,1),x=lerp(310,TGX,sN);return[x,lerp(194,ter(x)-12,sstep(0,.32,sN))];},
+  countdown:[{t:3,txt:'3'},{t:4,txt:'2'},{t:5,txt:'1'},{t:6,txt:'WEAPON AWAY',go:1,hold:1.3},{t:19.5,txt:'TIME ON TARGET',red:1,hold:2.6}],
+  cues:[{t:.2,who:'PILOT',say:'Approaching launch point. Outside threat rings.'},{t:2.6,who:'NAVIGATOR',say:'Weapon aligned. Release in three.'},{t:6,sfx:'release',who:'NAVIGATOR',say:'Weapon release.'},
+    {t:7.4,who:'PILOT',say:'Missile away. Turning for home.'},{t:9.6,who:'NAVIGATOR',say:'Missile at cruise. Terrain following.'},{t:16,who:'NAVIGATOR',say:'Missile approaching target.'},{t:19.5,sfx:'boom',who:'NAVIGATOR',say:'Time on target.'}],
+  phases:[{t:0,name:'Ingress at altitude',text:'A B-52H cruises toward its launch point, staying well outside the reach of enemy air defenses (the red domes).'},
+    {t:4.2,name:'Launch point',text:'The crew confirms the cruise missile is aligned and ready. A B-52H can carry up to 20 air-launched cruise missiles.'},
+    {t:6,name:'Weapon release',text:'The air-launched cruise missile drops free, unfolds its wings and tail, and starts its small turbofan engine.'},
+    {t:7.6,name:'Bomber egresses',text:'Its job done from far away, the bomber turns for home without ever entering defended airspace. That is the point of a "standoff" weapon.'},
+    {t:9.4,name:'Terrain-following flight',text:'The missile drops to very low altitude and hugs the ground, hiding below enemy radar. Today\'s AGM-86B is being replaced by the stealthier LRSO (AGM-181).'},
+    {t:19.5,name:'Time on target',text:'The missile reaches its target. Cruise missiles are slow next to ballistic missiles; a real flight can take hours.'}],
+  eng(t){return[[.34*(1-sstep(8.5,11,t)),900],[t>6.9&&t<19.5?.13:0,2600]];},
+  tick(){},
+  draw(ctx,t,tag){
+    bgSky(ctx,t);SAMS.forEach(x=>drawSAM(ctx,t,x,'normal',tag));bgGround(ctx);drawTarget(ctx,t,this,tag);
+    const[bx,by]=this.bomber(t),turn=sstep(7,10.5,t),a=1-sstep(8.8,10.8,t);
+    if(a>0){ctx.strokeStyle='rgba(225,235,245,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(Math.max(-90,bx-260),by-3);ctx.lineTo(bx-40,by-3);ctx.stroke();
+      glB52(ctx,bx,by-turn*18,1.25*(1-.45*turn),1,a);if(t<6.5)tag(bx,by-34,'B-52H STRATOFORTRESS','rgba(214,230,246,.85)','center');}
+    if(t>=6&&t<this.tImp){const fn=tt=>this.missile(tt),[mx,my]=fn(t),ang=t-6<.05?0:pathAng(fn,t);
+      if(t>6.9){ctx.strokeStyle='rgba(220,230,240,.25)';ctx.lineWidth=1;ctx.beginPath();for(let k=0;k<30;k++){const tt=t-k*.12;if(tt<6.9)break;const[x,y]=fn(tt);k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+      glCM(ctx,mx,my,ang,sstep(6.3,6.8,t),t>6.9,t);
+      const inSam=SAMS.some(sx=>Math.hypot(mx-sx,my-ter(sx))<SAMR);
+      tag(mx,my-14,t<9?'CRUISE MISSILE':inSam?'LOW ALTITUDE · TERRAIN MASKED':'CRUISE MISSILE',inSam?'#7ee0a1':'rgba(235,240,250,.85)','center');}
+    drawImpact(ctx,t,this);}
+};
+const B2={key:'b2',dur:21,tRel:11,tImp:15,tScale:90,
+  bomber:t=>[-80+72*t,250],
+  bomb(t){const tau=clamp(t-11,0,4),T=4,yT=ter(TGX)-4;return[712+168*(1-Math.pow(1-tau/T,1.6)),256+(yT-256)*Math.pow(tau/T,1.7)];},
+  countdown:[{t:8,txt:'3'},{t:9,txt:'2'},{t:10,txt:'1'},{t:11,txt:'WEAPON AWAY',go:1,hold:1.3},{t:15,txt:'TIME ON TARGET',red:1,hold:2.6}],
+  cues:[{t:.3,who:'PILOT',say:'Spirit, inbound. Low observable checks complete.'},{t:3.6,who:'MISSION COMMANDER',say:'Entering defended airspace.'},{t:6.4,who:'MISSION COMMANDER',say:'Search radar, no lock.'},
+    {t:10.2,sfx:'bay',who:'MISSION COMMANDER',say:'Doors open.'},{t:11,sfx:'release'},{t:11.05,sfx:'whistle',who:'MISSION COMMANDER',say:'Weapon away.'},{t:12.2,sfx:'bay',who:'PILOT',say:'Doors closed. Egressing.'},
+    {t:15,sfx:'boom',who:'MISSION COMMANDER',say:'Time on target.'}],
+  phases:[{t:0,name:'Ingress',text:'A B-2A Spirit flies toward defended airspace. Its flying-wing shape and radar-absorbing skin make it very hard to detect.'},
+    {t:5,name:'Inside the threat rings',text:'It flies straight over enemy air-defense sites. Their radar beams sweep across it, but its tiny radar signature keeps them from getting a lock.'},
+    {t:10.2,name:'Bomb bay doors open',text:'The doors open only briefly, because open doors make the jet easier for radar to see.'},
+    {t:11,name:'Weapon release',text:'A guided gravity bomb (such as the B61-12, which has a steerable tail kit) falls away and steers itself onto the target.'},
+    {t:12.2,name:'Egress',text:'Doors close and the bomber keeps flying out of the defended area.'},
+    {t:15,name:'Time on target',text:'The weapon reaches the target while the bomber is already leaving.'}],
+  eng(t){return[[.24*(1-sstep(17,19.5,t)),620],[0,0]];},
+  tick(t0,t1,dt,P){const[bx,by]=this.bomber(t1);if(SAMS.some(sx=>Math.abs(bx-sx)<SAMR*.9)){P.tk=(P.tk||0)-dt;if(P.tk<=0){SFX.rwr();P.tk=.55;}}},
+  draw(ctx,t,tag){
+    bgSky(ctx,t);const[bx,by]=this.bomber(t);
+    SAMS.forEach(x=>{const a=drawSAM(ctx,t,x,'normal',tag),ba=Math.atan2(by-ter(x),bx-x);if(Math.hypot(bx-x,by-ter(x))<SAMR&&Math.abs(a-ba)<.12)tag(bx,by+26,'RADAR SWEEP · NO LOCK','#7ee0a1','center');});
+    bgGround(ctx);drawTarget(ctx,t,this,tag);
+    const bay=sstep(10.2,10.6,t)*(1-sstep(11.9,12.3,t));
+    glWing(ctx,bx,by,1.35,B2PTS,['#3e454e','#1e242b'],bay);tag(bx,by-24,'B-2A SPIRIT','rgba(214,230,246,.85)','center');
+    if(t>=11&&t<this.tImp){const fn=tt=>this.bomb(tt),[x,y]=fn(t);glBomb(ctx,x,y,t-11<.05?0:pathAng(fn,t));tag(x+10,y-10,'GUIDED BOMB','rgba(235,240,250,.85)');}
+    drawImpact(ctx,t,this);}
+};
+const B21={key:'b21',dur:21,tRel:10,tImp:14.5,tScale:90,
+  bomber:t=>[-80+66*t,240],
+  cca(t,i){const[bx,by]=this.bomber(t),lead=sstep(2.5,6.5,t);return i?[bx+70+150*lead,by-30+14*Math.sin(t*1.3)]:[bx+50+260*lead,by+24+10*Math.sin(t*1.1+1)];},
+  bomb(t){const tau=clamp(t-10,0,4.5),T=4.5,yT=ter(TGX)-4;return[580+300*(1-Math.pow(1-tau/T,1.3)),246+(yT-246)*Math.pow(tau/T,1.9)];},
+  countdown:[{t:7,txt:'3'},{t:8,txt:'2'},{t:9,txt:'1'},{t:10,txt:'WEAPON AWAY',go:1,hold:1.3},{t:14.5,txt:'TIME ON TARGET',red:1,hold:2.6}],
+  cues:[{t:.3,who:'PILOT',say:'Raider, escorts in position.'},{t:2.6,who:'PILOT',say:'Escorts, push.'},{t:4.6,who:'MISSION COMMANDER',say:'Jamming active. Search radars blind.'},
+    {t:6.6,sfx:'chirp',who:'MISSION COMMANDER',say:'Datalink up. Target confirmed.'},{t:9.3,sfx:'bay'},{t:10,sfx:'release'},{t:10.05,sfx:'whistle',who:'MISSION COMMANDER',say:'Weapon away.'},
+    {t:11,sfx:'bay',who:'PILOT',say:'Doors closed. Egressing.'},{t:14.5,sfx:'boom',who:'MISSION COMMANDER',say:'Time on target.'}],
+  phases:[{t:0,name:'Team ingress',text:'A B-21 Raider flies in with two uncrewed Collaborative Combat Aircraft (CCAs) as escorts.'},
+    {t:2.6,name:'Escorts push ahead',text:'The drones fly ahead into the threat rings to scout, jam radars and draw attention away from the crewed bomber.'},
+    {t:4.6,name:'Radars jammed',text:'Jamming floods the air-defense radars with noise (purple). The bomber slips through behind its escorts.'},
+    {t:6.6,name:'Datalink',text:'Bomber, drones and a satellite overhead share one sensor picture over secure datalinks, confirming the target.'},
+    {t:9.3,name:'Weapon release',text:'The B-21 opens its bay and releases a guided weapon that glides the rest of the way. The B-21 is designed to carry both nuclear and conventional weapons.'},
+    {t:11,name:'Egress',text:'Doors close and the team turns away while the weapon finishes its glide.'},
+    {t:14.5,name:'Time on target',text:'The weapon reaches the target.'}],
+  eng(t){return[[.22*(1-sstep(17,19.5,t)),560],[0,0]];},
+  tick(t0,t1,dt,P){if(t1>4.4&&t1<12.5){P.tk=(P.tk||0)-dt;if(P.tk<=0){SFX.jam();P.tk=.22;}}},
+  draw(ctx,t,tag){
+    bgSky(ctx,t);const jam=t>4.4&&t<13;const[bx,by]=this.bomber(t),c0=this.cca(t,0),c1=this.cca(t,1);
+    SAMS.forEach(x=>drawSAM(ctx,t,x,jam?'jam':'normal',tag));bgGround(ctx);drawTarget(ctx,t,this,tag);
+    const sx=420+12*t,sy=40;ctx.fillStyle='rgba(110,150,220,.95)';ctx.fillRect(sx-11,sy-1,7,2);ctx.fillRect(sx+4,sy-1,7,2);ctx.fillStyle='#69d2ff';ctx.fillRect(sx-3,sy-2.5,6,5);tag(sx,sy-12,'SATELLITE','rgba(105,210,255,.8)','center');
+    if(t>6.4){ctx.lineDashOffset=-t*30;ctx.setLineDash([3,5]);ctx.strokeStyle='rgba(105,210,255,.5)';ctx.lineWidth=1;for(const p of[[bx,by],c0,c1]){ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(p[0],p[1]);ctx.stroke();}ctx.setLineDash([]);ctx.lineDashOffset=0;}
+    if(jam){for(const[cx,cy]of[c0,c1]){const s=SAMS.reduce((a,b)=>Math.abs(b-cx)<Math.abs(a-cx)?b:a),tx=s,ty=ter(s)-8;ctx.strokeStyle='rgba(176,124,255,.55)';ctx.lineWidth=1;ctx.beginPath();
+      const n=24;for(let i=0;i<=n;i++){const u=i/n,x=lerp(cx,tx,u),y=lerp(cy,ty,u)+Math.sin(u*30-t*20)*4;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}}
+    glJet(ctx,c0[0],c0[1],1.2);glJet(ctx,c1[0],c1[1],1.2);tag(c0[0],c0[1]+14,'CCA','rgba(214,230,246,.8)','center');tag(c1[0],c1[1]-12,'CCA','rgba(214,230,246,.8)','center');
+    const bay=sstep(9.3,9.7,t)*(1-sstep(10.7,11.1,t));
+    glWing(ctx,bx,by,1.25,B21PTS,['#4a525b','#262c33'],bay);tag(bx,by-22,'B-21 RAIDER','rgba(214,230,246,.85)','center');
+    if(t>=10&&t<this.tImp){const fn=tt=>this.bomb(tt),[x,y]=fn(t);glBomb(ctx,x,y,t-10<.05?0:pathAng(fn,t));tag(x+10,y-10,'GUIDED WEAPON','rgba(235,240,250,.85)');}
+    drawImpact(ctx,t,this);}
+};
+const BOMBERS={b52:B52,b2:B2,b21:B21};
+const BTEMPLATE=`<div class="btabs" role="tablist">
+<button data-k="b52" class="on"><b>B-52H Stratofortress</b>Standoff cruise missile</button>
+<button data-k="b2"><b>B-2A Spirit</b>Stealth penetration · gravity bomb</button>
+<button data-k="b21"><b>B-21 Raider</b>Networked strike with drone escorts</button></div>
+<div class="player"><div class="main"><div class="screen"><canvas role="img" aria-label="Animated simulated bomber strike mission"></canvas>
+<span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+<div class="hud tl">Phase<b class="h-phase">—</b></div><div class="hud tr">Mission clock<b class="h-clock">T+00:00</b><span class="tot">Time on target<b class="h-tot">—</b></span></div>
+<div class="hud bl">Simulated · schematic · time compressed</div><div class="comms"></div><div class="count"></div>
+<button class="bigplay">▶ Fly mission</button></div>
+<div class="bar"><button class="btn play">▶ Play</button><button class="btn restart" title="Restart">↺</button>
+<div class="scrub"><div class="track"><div class="fill"></div></div><div class="ticks"></div><div class="knob"></div><input type="range" min="0" max="1000" value="0" aria-label="Timeline"></div>
+<button class="btn snd" type="button">🔈 Tap for sound</button></div>
+<div class="caption"><div class="cap-step"></div><h3 class="cap-title"></h3><p class="cap-text"></p></div></div>
+<aside class="phases"><h4>Mission sequence</h4><ol></ol></aside></div>`;
+class BomberShow{
+  constructor(root){this.root=root;root.innerHTML=BTEMPLATE;const q=s=>root.querySelector(s);this.q=q;
+    this.canvas=q('canvas');this.ctx=this.canvas.getContext('2d');this.t=0;this.playing=false;this.visible=false;this.dirty=true;this.auto=false;
+    Object.assign(this,{elPlay:q('.play'),elBig:q('.bigplay'),elFill:q('.fill'),elKnob:q('.knob'),elRange:q('input'),elPhase:q('.h-phase'),elClock:q('.h-clock'),elTot:q('.h-tot'),
+      elComms:q('.comms'),elCount:q('.count'),elStep:q('.cap-step'),elTitle:q('.cap-title'),elText:q('.cap-text'),ol:q('ol'),ticks:q('.ticks')});
+    root.querySelectorAll('.btabs button').forEach(b=>b.onclick=()=>this.select(b.dataset.k,true));
+    this.elPlay.onclick=()=>this.playing?this.pause():this.play();this.elBig.onclick=()=>this.play();q('.restart').onclick=()=>{this.seek(0);this.play();};
+    this.elRange.oninput=()=>this.seek(this.elRange.value/1000*this.cfg.dur);
+    this.resize();new ResizeObserver(()=>{this.resize();this.dirty=true;}).observe(this.canvas);
+    new IntersectionObserver(es=>{for(const e of es){this.visible=e.isIntersecting;if(e.intersectionRatio>=.5&&!this.auto&&!reduceMotion){this.auto=true;this.play();}if(!e.isIntersecting&&this.playing)this.pause();}},{threshold:[0,.5]}).observe(this.canvas);
+    this.select('b52',false);}
+  resize(){const dpr=Math.min(2,window.devicePixelRatio||1),w=this.canvas.clientWidth||W;this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(w*dpr*H/W);this.base=this.canvas.width/W;}
+  select(k,play){this.cfg=BOMBERS[k];this.root.querySelectorAll('.btabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const cfg=this.cfg;
+    this.ol.innerHTML='';this.ticks.innerHTML='';
+    this.items=cfg.phases.map((p,i)=>{const li=document.createElement('li');li.innerHTML=`<button><span class="n">${String(i+1).padStart(2,'0')}</span><span>${p.name}</span><span class="tm">${p.t.toFixed(1)}s</span></button>`;
+      li.firstChild.onclick=()=>{this.seek(p.t+.02);this.play();};this.ol.appendChild(li);const tk=document.createElement('span');tk.style.left=(p.t/cfg.dur*100)+'%';this.ticks.appendChild(tk);return li;});
+    this.pi=-1;this.cd=undefined;this.seek(0);if(play)this.play();}
+  seek(t){this.t=clamp(t,0,this.cfg.dur);this.elComms.innerHTML='';AU.hush();this.tk=0;this.dirty=true;this.ui();}
+  play(){if(this.t>=this.cfg.dur-.01)this.seek(0);this.playing=true;this.ui();}
+  pause(){this.playing=false;AU.hush();this.ui();}
+  frame(dt){const cfg=this.cfg;
+    if(this.playing){const t0=this.t;this.t=Math.min(cfg.dur,this.t+dt);const t1=this.t,snd=AU.ready();
+      for(const c of cfg.cues)if(t0<c.t&&c.t<=t1){if(c.sfx&&snd)SFX[c.sfx]();if(c.say)addComm(this.elComms,c.who,c.say,true);}
+      if(snd){for(const c of cfg.countdown)if(t0<c.t&&c.t<=t1&&!c.red)(c.go?SFX.go:SFX.beep)();cfg.tick(t0,t1,dt,this);
+        const r=cfg.tImp-t1;if(r>0&&r<2.5){this.bp=(this.bp||0)-dt;if(this.bp<=0){SFX.tick();this.bp=lerp(.1,.4,r/2.5);}}}
+      if(this.t>=cfg.dur)this.playing=false;this.ui();}
+    if(AU.ready()){if(!this.e1){this.e1=AU.engine();this.e2=AU.engine();}const on=this.playing&&this.visible,[a,b]=cfg.eng(this.t);
+      this.e1.set(on?a[0]:0,a[1]||400,.12);this.e2.set(on?b[0]:0,b[1]||400,0);}
+    pruneComms(this.elComms);
+    if(this.visible&&(this.playing||this.dirty)){this.render();this.dirty=false;}}
+  ui(){const cfg=this.cfg,f=this.t/cfg.dur;this.elFill.style.width=(f*100)+'%';this.elKnob.style.left=(f*100)+'%';if(document.activeElement!==this.elRange)this.elRange.value=Math.round(f*1000);
+    this.elPlay.textContent=this.playing?'❚❚ Pause':'▶ Play';const ended=this.t>=cfg.dur-.01;this.elBig.classList.toggle('hide',this.playing||(this.t>0&&!ended));this.elBig.textContent=ended?'↺ Fly again':'▶ Fly mission';
+    const m=this.t*cfg.tScale;this.elClock.textContent='T+'+fmtMS(m);const rem=(cfg.tImp-this.t)*cfg.tScale;this.elTot.textContent=rem<=0?'ON TARGET':'T−'+fmtMS(rem);this.elTot.classList.toggle('blink',rem>0&&rem<120);
+    let cd=null;for(const c of cfg.countdown)if(this.t>=c.t&&this.t<c.t+(c.hold||.85))cd=c;
+    if(cd!==this.cd){this.cd=cd;this.elCount.textContent=cd?cd.txt:'';this.elCount.className='count'+(cd?' show'+(cd.go?' go':'')+(cd.red?' red':''):'');}
+    let pi=0;cfg.phases.forEach((p,i)=>{if(this.t>=p.t)pi=i;});
+    if(pi!==this.pi){this.pi=pi;const p=cfg.phases[pi];this.elPhase.textContent=p.name;this.elStep.textContent=`Step ${pi+1} / ${cfg.phases.length}`;this.elTitle.textContent=p.name;this.elText.textContent=p.text;
+      this.items.forEach((li,i)=>{li.classList.toggle('active',i===pi);li.classList.toggle('done',i<pi);});}}
+  render(){const ctx=this.ctx;ctx.setTransform(this.base,0,0,this.base,0,0);
+    const tag=(x,y,txt,col,al)=>{ctx.font='500 10.5px "IBM Plex Mono", monospace';ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.fillStyle=col||'rgba(214,230,246,.8)';ctx.fillText(txt,x,y);ctx.textBaseline='alphabetic';};
+    this.cfg.draw(ctx,this.t,tag);}
+}
+
+
+/* ---------- conclusion: modernization timeline ---------- */
+const TLY0=2024,TLY1=2050,TLX0=200,TLX1=980,TLRH=126,TLTOP=50;
+const tlx=y=>TLX0+(y-TLY0)/(TLY1-TLY0)*(TLX1-TLX0);
+const TLROWS=[
+ {name:'SENTINEL',sub:'Land · ICBM',col:'#ffb24a',items:[
+  {a:2024.02,b:2026.95,l:0,txt:'Restructure',g:1,ev:'Sentinel restructured after an 81% cost breach'},
+  {a:2027,b:2030.5,l:0,txt:'Flight tests',ev:'Sentinel first flight test from an above-ground pad'},
+  {m:2033,l:0,txt:'IOC ≤ FY2033',big:1,ev:'Sentinel initial capability, no later than FY2033',say:'Sentinel initial capability. No later than fiscal 2033.'},
+  {m:2030.6,l:1,txt:'First silo launch',ev:'First Sentinel launch from a silo (FY2030)'},
+  {a:2033,b:2035,l:1,txt:'First ¼ (est.)',est:1,ev:'Estimate: first quarter of the Sentinel order built'},
+  {a:2035,b:2040,l:2,txt:'All 400 on alert (est.)',est:1,ev:'Estimate: all 400 Sentinels on alert around 2040'},
+  {a:2024.02,b:2050,l:3,txt:'Minuteman III may have to stay on alert until 2050',line:1,ev:'Minuteman III may have to serve until 2050'}]},
+ {name:'COLUMBIA',sub:'Sea · SSBN',col:'#69d2ff',items:[
+  {a:2024.02,b:2028.9,l:0,txt:'Lead boat build',g:1,ev:'District of Columbia under construction, 18+ months late'},
+  {m:2029,l:0,txt:'Delivery',big:1,ev:'Lead Columbia delivery, end-2028 to March 2029',say:'Columbia lead boat delivery.'},
+  {a:2026,b:2035.9,l:1,txt:'Boats 3–12: one per year',ev:'Columbia boats 3 to 12 bought one per year, FY2026–35'},
+  {m:2030.8,l:2,txt:'First patrol',ev:'First Columbia deterrent patrol, October 2030'},
+  {a:2036,b:2042,l:2,txt:'Last boats delivered (est.)',est:1,ev:'Estimate: final Columbia boats delivered around 2040'},
+  {a:2027,b:2041,l:3,txt:'Ohio-class boats retire about one per year',line:1,ev:'Ohio-class retirements begin'}]},
+ {name:'B-21 RAIDER',sub:'Air · bomber',col:'#7ee0a1',items:[
+  {a:2024.02,b:2029,l:0,txt:'Low-rate: 21 jets',ev:'B-21 low-rate initial production, 21 jets in 5 lots'},
+  {a:2029,b:2037,l:0,txt:'Full rate to 100+ (est.)',est:1,ev:'Estimate: full-rate production toward 100+ bombers'},
+  {m:2027,l:1,txt:'First delivery · Ellsworth',big:1,ev:'First B-21 delivered to Ellsworth AFB',say:'First B-21 delivered.'}]},
+ {name:'SPACE DATA CTRS',sub:'Emerging · orbital',col:'#b07cff',items:[
+  {m:2025.85,l:0,txt:'Starcloud-1',ev:'Starcloud-1 runs an H100 GPU in orbit'},
+  {m:2026.03,l:1,txt:'Axiom nodes',ev:'Axiom launches first orbital data center nodes'},
+  {m:2027.2,l:2,txt:'Suncatcher',ev:'Google Suncatcher prototypes planned'},
+  {a:2030,b:2034,l:0,txt:'Scaled pilots, ~30% premium',est:1,ev:'Analyst estimate: first scaled orbital data centers, ~30% cost premium'},
+  {m:2040,l:0,txt:'Cost parity',big:1,ev:'Analyst base case: orbital compute reaches cost parity with Earth',say:'Orbital compute reaches cost parity.'},
+  {a:2031,b:2038,l:1,txt:'Military pilot nodes (est.)',est:1,ev:'Our estimate: military pilot nodes processing sensor data'}]}
+];
+class Timeline{
+  constructor(root){this.root=root;const svg=root.querySelector('svg.tl');this.svg=svg;this.head=TLY0-.01;this.playing=false;this.visible=false;this.auto=false;this.dirty=true;
+    let h='<defs>'+TLROWS.map((r,i)=>`<pattern id="hp${i}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${r.col}" fill-opacity=".1"/><line x1="0" y1="0" x2="0" y2="6" stroke="${r.col}" stroke-opacity=".65" stroke-width="2"/></pattern>`).join('')+'</defs>';
+    const yb=TLTOP+TLROWS.length*TLRH;
+    for(let y=TLY0;y<=TLY1;y+=2){const x=tlx(y);h+=`<line x1="${x}" y1="34" x2="${x}" y2="${yb}" stroke="#121d29"/><text x="${x}" y="24" text-anchor="middle" font-size="10.5" fill="#6f8296">${y}</text>`;}
+    const tdx=tlx(2026.86);h+=`<line x1="${tdx}" y1="34" x2="${tdx}" y2="${yb}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="${tdx+4}" y="${yb+2}" font-size="9.5" fill="#9fb0c2" dominant-baseline="hanging">▲ TODAY · NOV 2026</text>`;
+    this.evs=[];
+    TLROWS.forEach((r,i)=>{const top=TLTOP+i*TLRH;
+      h+=`<line x1="12" y1="${top}" x2="988" y2="${top}" stroke="#1b2938"/>`;
+      h+=`<text x="16" y="${top+30}" font-size="15" font-weight="600" fill="${r.col}" style="font-family:'Saira Condensed',sans-serif;letter-spacing:.04em">${r.name}</text><text x="16" y="${top+48}" font-size="10" fill="#7d8ea3">${r.sub.toUpperCase()}</text>`;
+      for(const it of r.items){const ly=top+30+it.l*24;
+        if(it.m!=null){const x=tlx(it.m);h+=`<g class="dm" data-a="${it.m}"><path d="M${x} ${ly-1} l7 7 -7 7 -7 -7z" fill="${it.big?r.col:'#03070d'}" stroke="${r.col}" stroke-width="1.6"/></g><text class="lbl" data-a="${it.m}" x="${x}" y="${ly-5}" text-anchor="middle"${it.big?` fill="${r.col}" font-weight="600"`:''}>${it.txt}</text>`;
+          this.evs.push({t:it.m,txt:it.ev,big:it.big,say:it.say,col:r.col});}
+        else{const x=tlx(it.a);
+          if(it.line)h+=`<rect class="br" data-a="${it.a}" data-b="${it.b}" x="${x}" y="${ly+3}" width="0" height="3" fill="#ff5b4f" fill-opacity=".8"/><text class="lbl" data-a="${it.a}" x="${x}" y="${ly-3}" fill="#ff8a7a">${it.txt}</text>`;
+          else h+=`<rect class="br" data-a="${it.a}" data-b="${it.b}" x="${x}" y="${ly}" width="0" height="11" rx="2" fill="${it.est?`url(#hp${i})`:it.g?'#3a4c60':r.col}" ${it.est?`stroke="${r.col}" stroke-dasharray="3 2" stroke-opacity=".8"`:''}/><text class="lbl" data-a="${it.a}" x="${x+1}" y="${ly-4}">${it.txt}</text>`;
+          this.evs.push({t:it.a,txt:it.ev,col:r.col});}}});
+    h+=`<line class="ph" x1="${TLX0}" y1="30" x2="${TLX0}" y2="${yb}" stroke="#ffb24a" stroke-width="1.5"/><rect class="phb" x="${TLX0-24}" y="8" width="48" height="20" rx="3" fill="#ffb24a"/><text class="pht" x="${TLX0}" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1004">2024</text>`;
+    h+=`<text x="16" y="${yb+30}" font-size="9.5" fill="#6f8296">SOLID = OFFICIAL PLAN · HATCHED = ESTIMATE · ◆ = MILESTONE</text>`;
+    svg.innerHTML=h;this.evs.sort((a,b)=>a.t-b.t);
+    this.brs=[...svg.querySelectorAll('.br')];this.ons=[...svg.querySelectorAll('.lbl,.dm')];this.ph=svg.querySelector('.ph');this.phb=svg.querySelector('.phb');this.pht=svg.querySelector('.pht');
+    this.tick=root.querySelector('.tl-ticker');this.elPlay=root.querySelector('.play');this.elBig=root.querySelector('.bigplay');
+    this.elPlay.onclick=()=>this.playing?this.pause():this.play();this.elBig.onclick=()=>this.play();root.querySelector('.restart').onclick=()=>{this.head=TLY0-.01;this.play();};
+    new IntersectionObserver(es=>{for(const e of es){this.visible=e.isIntersecting;if(e.intersectionRatio>=.5&&!this.auto&&!reduceMotion){this.auto=true;this.play();}if(reduceMotion&&e.isIntersecting){this.head=TLY1;this.dirty=true;}}},{threshold:[0,.5]}).observe(svg);
+    this.ui();}
+  play(){if(this.head>=TLY1)this.head=TLY0-.01;this.playing=true;if(AU.ready()){SFX.klaxon();AU.say('Modernization timeline.',PITCH.COMMAND);}this.ui();}
+  pause(){this.playing=false;AU.hush();this.ui();}
+  ui(){this.elPlay.textContent=this.playing?'❚❚ Pause':'▶ Play';const done=this.head>=TLY1;this.elBig.classList.toggle('hide',this.playing||(this.head>TLY0&&!done));this.elBig.textContent=done?'↺ Replay timeline':'▶ Play timeline';}
+  frame(dt){
+    if(this.playing){const h0=this.head;this.head=Math.min(TLY1,this.head+dt*(TLY1-TLY0)/20);const snd=AU.ready();
+      for(const e of this.evs)if(h0<e.t&&e.t<=this.head){this.tick.innerHTML=`<b>${Math.floor(e.t)}</b>`;this.tick.appendChild(document.createTextNode(e.txt));this.tick.style.borderColor=e.col;
+        if(snd){if(e.big){SFX.chirp();if(e.say)AU.say(e.say,PITCH.COMMAND);}else SFX.tick();}}
+      if(this.head>=TLY1){this.playing=false;this.tick.innerHTML='<b>2050</b>The triad has to be rebuilt before the old systems age out. Every year of delay is borrowed time.';if(snd)SFX.go();}
+      this.ui();this.dirty=true;}
+    if(this.visible&&this.dirty){this.apply();this.dirty=false;}}
+  apply(){const hd=this.head,sc=(TLX1-TLX0)/(TLY1-TLY0);
+    for(const r of this.brs){const a=+r.dataset.a,b=+r.dataset.b;r.setAttribute('width',Math.max(0,Math.min(hd,b)-a)*sc);}
+    for(const e of this.ons)e.classList.toggle('on',hd>=+e.dataset.a);
+    const x=tlx(clamp(hd,TLY0,TLY1));this.ph.setAttribute('x1',x);this.ph.setAttribute('x2',x);this.phb.setAttribute('x',x-24);this.pht.setAttribute('x',x);this.pht.textContent=Math.floor(clamp(hd,TLY0,TLY1));}
+}
+function initSentinelPanels(){
+  const cost=document.getElementById('sent-cost'),prod=document.getElementById('sent-prod');if(!cost||!prod)return;
+  const g=prod.querySelector('.grid659');let cells='';for(let i=0;i<659;i++)cells+='<i></i>';g.innerHTML=cells;const cs=[...g.children];
+  const run=(el,fn)=>{let done=false;new IntersectionObserver(es=>{for(const e of es)if(e.intersectionRatio>=.4&&!done){done=true;fn();}},{threshold:[.4]}).observe(el);};
+  run(cost,()=>{cost.querySelectorAll('.fl').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w+'%';if(AU.ready())SFX.tick();},reduceMotion?0:i*350));
+    cost.querySelectorAll('b[data-n]').forEach((b,i)=>{const n=+b.dataset.n,t0=performance.now()+(reduceMotion?0:i*350),D=reduceMotion?1:1600;
+      const step=now=>{const u=clamp((now-t0)/D,0,1),v=n*(1-Math.pow(1-u,3));b.textContent=b.dataset.p+v.toFixed(n%1?1:0)+b.dataset.s;if(u<1)requestAnimationFrame(step);};requestAnimationFrame(step);});});
+  run(prod,()=>{if(reduceMotion){cs.forEach((c,i)=>c.className=i<165?'q':'r');return;}let i=0;
+    const iv=setInterval(()=>{const n=i<165?6:14;for(let k=0;k<n&&i<659;k++,i++)cs[i].className=i<165?'q':'r';if(AU.ready()&&(i===165||i>=659))SFX.chirp();if(i>=659)clearInterval(iv);},40);});
+}
+/* ---------- strategy simulation (abstract sides, no real places) ---------- */
+const SIM_TPL=(tabs,aria)=>`<div class="btabs" role="tablist">${tabs}</div>
+<div class="player"><div class="main"><div class="screen"><canvas role="img" aria-label="${aria}"></canvas>
+<span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+<div class="hud tl">Phase<b class="h-phase">—</b></div>
+<button class="bigplay">▶ Run scenario</button></div><div class="comms out"></div>
+<div class="bar"><button class="btn play">▶ Play</button><button class="btn restart" title="Restart">↺</button><div class="scrub"><div class="track"><div class="fill"></div></div><div class="knob"></div><input type="range" min="0" max="1000" value="0" aria-label="Timeline"></div><button class="btn snd" type="button">🔈 Tap for sound</button></div>
+<div class="caption"><div class="cap-step"></div><h3 class="cap-title"></h3><p class="cap-text"></p></div></div>
+<aside class="phases"><h4>Sequence</h4><ol></ol></aside></div>`;
+class SimBase{
+  constructor(root,scens,tabsHtml,aria){this.root=root;this.scens=scens;root.innerHTML=SIM_TPL(tabsHtml,aria);const q=s=>root.querySelector(s);
+    this.canvas=q('canvas');this.ctx=this.canvas.getContext('2d');this.t=0;this.playing=false;this.visible=false;this.auto=false;this.dirty=true;
+    Object.assign(this,{elPlay:q('.play'),elBig:q('.bigplay'),elFill:q('.fill'),elKnob:q('.knob'),elRange:q('input'),elPhase:q('.h-phase'),elComms:q('.comms'),elStep:q('.cap-step'),elTitle:q('.cap-title'),elText:q('.cap-text'),ol:q('ol')});
+    root.querySelectorAll('.btabs button').forEach(b=>b.onclick=()=>this.select(b.dataset.k,true));
+    this.elPlay.onclick=()=>this.playing?this.pause():this.play();this.elBig.onclick=()=>this.play();q('.restart').onclick=()=>{this.seek(0);this.play();};
+    this.elRange.oninput=()=>this.seek(this.elRange.value/1000*this.sc.dur);
+    const rs=()=>{const dpr=Math.min(2,window.devicePixelRatio||1),w=this.canvas.clientWidth||W;this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(w*dpr*H/W);this.base=this.canvas.width/W;this.dirty=true;};
+    rs();new ResizeObserver(rs).observe(this.canvas);
+    new IntersectionObserver(es=>{for(const e of es){this.visible=e.isIntersecting;if(e.intersectionRatio>=.5&&!this.auto&&!reduceMotion){this.auto=true;this.play();}if(!e.isIntersecting&&this.playing)this.pause();}},{threshold:[0,.5]}).observe(this.canvas);
+    this.select(Object.keys(scens)[0],false);}
+  select(k,play){this.k=k;this.sc=this.scens[k];this.root.querySelectorAll('.btabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    this.ol.innerHTML='';this.items=this.sc.phases.map((p,i)=>{const li=document.createElement('li');li.innerHTML=`<button><span class="n">${String(i+1).padStart(2,'0')}</span><span>${p.name}</span><span class="tm">${this.fmtT(p.t)}</span></button>`;
+      li.firstChild.onclick=()=>{this.seek(p.t+.02);this.play();};this.ol.appendChild(li);return li;});this.pi=-1;this.seek(0);if(play)this.play();}
+  fmtT(t){return t.toFixed(1)+'s';}
+  seek(t){this.t=clamp(t,0,this.sc.dur);this.elComms.innerHTML='';AU.hush();this.dirty=true;this.ui();}
+  play(){if(this.t>=this.sc.dur-.01)this.seek(0);this.playing=true;this.ui();}
+  pause(){this.playing=false;AU.hush();this.ui();}
+  frame(dt){const sc=this.sc;
+    if(this.playing){const t0=this.t;this.t=Math.min(sc.dur,this.t+dt);const snd=AU.ready();
+      for(const c of sc.cues)if(t0<c.t&&c.t<=this.t){if(c.sfx&&snd)(Array.isArray(c.sfx)?c.sfx:[c.sfx]).forEach(f=>SFX[f]());if(c.say)addComm(this.elComms,c.who,c.say,true);}
+      if(sc.tick&&snd)sc.tick.call(this,t0,this.t,dt);
+      if(this.t>=sc.dur)this.playing=false;this.ui();}
+    pruneComms(this.elComms);
+    if(this.visible&&(this.playing||this.dirty)){this.ctx.setTransform(this.base,0,0,this.base,0,0);sc.draw.call(this,this.ctx,this.t);this.dirty=false;}}
+  ui(){const sc=this.sc,f=this.t/sc.dur;this.elFill.style.width=(f*100)+'%';this.elKnob.style.left=(f*100)+'%';if(document.activeElement!==this.elRange)this.elRange.value=Math.round(f*1000);
+    this.elPlay.textContent=this.playing?'❚❚ Pause':'▶ Play';const ended=this.t>=sc.dur-.01;this.elBig.classList.toggle('hide',this.playing||(this.t>0&&!ended));this.elBig.textContent=ended?'↺ Run again':'▶ Run scenario';
+    let pi=0;sc.phases.forEach((p,i)=>{if(this.t>=p.t)pi=i;});
+    if(pi!==this.pi){this.pi=pi;const p=sc.phases[pi];this.elPhase.textContent=p.name;this.elStep.textContent=`Step ${pi+1} / ${sc.phases.length}`;this.elTitle.textContent=p.name;this.elText.textContent=p.text;
+      this.items.forEach((li,i)=>{li.classList.toggle('active',i===pi);li.classList.toggle('done',i<pi);});}}
+}
+const mtag=(ctx,x,y,txt,col,al,sz)=>{ctx.font=`500 ${sz||10.5}px "IBM Plex Mono", monospace`;ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.fillStyle=col||'rgba(214,230,246,.8)';ctx.fillText(txt,x,y);ctx.textBaseline='alphabetic';};
+// geometry
+const SB={silos:[],bases:[[225,395],[430,420]],cmd:[235,205],subs:[[62,235],[70,430],[300,532]]};
+for(let r=0;r<4;r++)for(let c=0;c<5;c++)SB.silos.push([310+c*34,165+r*34]);
+const SA={launch:[[800,250],[850,330],[900,240],[860,180]],cmd:[870,200],silos:[]};
+for(let r=0;r<3;r++)for(let c=0;c<4;c++)SA.silos.push([770+c*34,300+r*34]);
+const SURV=[6,13];
+function arc(ctx,a,b,p,col,w,h){if(p<=0)return null;p=Math.min(1,p);const cx=(a[0]+b[0])/2,cy=Math.min(a[1],b[1])-(h||150);ctx.strokeStyle=col;ctx.lineWidth=w||1.2;ctx.beginPath();
+  const n=Math.ceil(30*p);let x,y;for(let i=0;i<=n;i++){const u=p*i/n;x=(1-u)*(1-u)*a[0]+2*(1-u)*u*cx+u*u*b[0];y=(1-u)*(1-u)*a[1]+2*(1-u)*u*cy+u*u*b[1];i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+  if(p<1){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2.2,0,7);ctx.fill();}return[x,y];}
+function xmark(ctx,x,y,r,a){ctx.strokeStyle=`rgba(255,91,79,${a==null?1:a})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r);ctx.stroke();}
+function hitFlash(ctx,x,y,tau){if(tau<0||tau>1.2)return;const r=6+tau*18;ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,220,160,${1-tau/1.2})`);g.addColorStop(1,'rgba(255,120,40,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.restore();}
+function planeG(ctx,x,y,col,s){ctx.save();ctx.translate(x,y);ctx.scale(s||1,s||1);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(7,-1.3);ctx.lineTo(9,0);ctx.lineTo(7,1.3);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(-1,0);ctx.lineTo(-5,-7);ctx.lineTo(-3,-7);ctx.lineTo(3,0);ctx.lineTo(-3,7);ctx.lineTo(-5,7);ctx.closePath();ctx.fill();ctx.restore();}
+function subG(ctx,x,y,col,a){ctx.save();ctx.globalAlpha=a==null?1:a;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,15,3.4,0,0,7);ctx.fill();ctx.fillRect(x-3,y-7,5,4);ctx.restore();}
+function stratBG(ctx,t,alarm){
+  ctx.fillStyle='#04101a';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(105,210,255,.05)';ctx.lineWidth=1;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.fillStyle='#1a2a24';ctx.strokeStyle='#2f4a3e';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(150,120);ctx.lineTo(520,110);ctx.lineTo(545,300);ctx.lineTo(500,490);ctx.lineTo(170,500);ctx.lineTo(140,320);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#2a1f22';ctx.strokeStyle='#4a3236';ctx.beginPath();ctx.moveTo(720,130);ctx.lineTo(960,140);ctx.lineTo(975,440);ctx.lineTo(735,460);ctx.lineTo(700,300);ctx.closePath();ctx.fill();ctx.stroke();
+  mtag(ctx,160,98,'SIDE B · DEFENDER WITH A TRIAD','#69d2ff');mtag(ctx,960,118,'SIDE A · ATTACKER','#ff7a62','right');
+  mtag(ctx,50,520,'OCEAN','rgba(105,210,255,.35)');
+  if(alarm>0){ctx.strokeStyle=`rgba(255,91,79,${.5+.5*Math.sin(t*10)})`;ctx.lineWidth=3;ctx.strokeRect(146,106,404,398);}
+  ctx.fillStyle='#3a1f22';SA.silos.forEach(([x,y])=>{ctx.fillRect(x-5,y-5,10,10);});mtag(ctx,820,410,'SIDE A FORCES','rgba(255,122,98,.6)','center');
+  ctx.fillStyle='#ff7a62';ctx.beginPath();const[ax,ay]=SA.cmd;ctx.moveTo(ax,ay-8);for(let i=1;i<10;i++){const r=i%2?3.5:8,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(ax+Math.cos(a)*r,ay+Math.sin(a)*r);}ctx.fill();
+}
+function drawCmd(ctx,dead,t){const[x,y]=SB.cmd;ctx.fillStyle=dead?'#55303a':'#69d2ff';ctx.beginPath();ctx.moveTo(x,y-9);for(let i=1;i<10;i++){const r=i%2?4:9,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}ctx.fill();
+  mtag(ctx,x,y-20,dead?'NATIONAL COMMAND · OFFLINE':'NATIONAL COMMAND',dead?'#ff7a62':'#69d2ff','center');}
+function drawSilosB(ctx,killedAt,t){SB.silos.forEach(([x,y],i)=>{const k=killedAt(i);ctx.fillStyle=k!=null&&t>=k?'#3a2a2a':'#d6c08a';ctx.fillRect(x-6,y-6,12,12);ctx.fillStyle='#04101a';ctx.fillRect(x-3,y-3,6,6);if(k!=null&&t>=k){hitFlash(ctx,x,y,t-k);xmark(ctx,x,y,6,Math.min(1,(t-k)*3));}});
+  mtag(ctx,378,310,'ICBM SILOS',"rgba(214,192,138,.8)",'center');}
+const STRAT={
+ first:{dur:16,
+  phases:[{t:0,name:'Peacetime',text:'Side B keeps a triad: silo-based ICBMs, bombers (some on runway alert), and missile submarines hidden at sea. Its leaders sit at the top of a command network.'},
+   {t:.6,name:'Side A attacks',text:'Side A launches a counterforce strike at every fixed target it can see: all 20 silos and both bomber bases. It cannot target submarines it cannot find.'},
+   {t:1.6,name:'Warning',text:'Side B\'s sensors detect the launches. Alert bombers scramble off their runways within minutes; submarines at sea are untouched and unaware they were ever targeted.'},
+   {t:6,name:'Impact',text:'Most silos and the bomber bases are destroyed. Some warheads always fail or miss, and bombers that didn\'t get airborne are lost.'},
+   {t:7.4,name:'What survived',text:'Every submarine at sea, the airborne bombers and a couple of silos. Even one modern missile submarine carries enough warheads to devastate an attacker.'},
+   {t:9,name:'Retaliation',text:'Side B retaliates with what survived. Side A gained nothing and now faces devastating retaliation. This is "assured retaliation," and it is why the first strike is irrational against a survivable triad.'}],
+  cues:[{t:.6,sfx:'ignite',who:'SIDE A',say:'Strike launched.'},{t:1.6,sfx:'klaxon',who:'SIDE B · WARNING',say:'Multiple launches. Inbound.'},{t:2.2,who:'SIDE B · AIR',say:'Alert bombers, scramble.'},{t:6,sfx:'boom'},{t:7.4,sfx:'chirp',who:'SIDE B · COMMAND',say:'Submarines report ready. Bombers airborne.'},{t:9,sfx:'ignite',who:'SIDE B · COMMAND',say:'Retaliation ordered.'}],
+  draw(ctx,t){const alarm=t>1.6&&t<9?1:0;stratBG(ctx,t,alarm);
+   const tgt=SB.silos.map((p,i)=>({p,i,kind:'s'})).filter(o=>!SURV.includes(o.i)).concat(SB.bases.map((p,i)=>({p,i,kind:'b'})));
+   tgt.forEach((o,j)=>{const t0=.6+j*.06,from=SA.launch[j%4],p=(t-t0)/5.3;if(t<t0+5.3+.2)arc(ctx,from,o.p,p,'rgba(255,122,98,.55)',1);});
+   const killed=i=>SURV.includes(i)?null:6+i*.02;drawSilosB(ctx,killed,t);
+   SB.bases.forEach(([x,y],bi)=>{ctx.fillStyle='#55606a';ctx.fillRect(x-24,y-2,48,4);mtag(ctx,x,y+14,'BOMBER BASE','rgba(214,230,246,.6)','center');
+     for(let k=0;k<3;k++){const alert=k<2,tt=Math.max(0,t-2.2-k*.25-bi*.2);
+       if(alert&&t>2.2+k*.25+bi*.2){const px=x-10+k*10-tt*30,py=y-tt*55-k*6;planeG(ctx,Math.max(40+k*22+bi*8,px),Math.max(140+bi*16,py),'#7ee0a1',1);}
+       else{planeG(ctx,x-12+k*12,y-8,alert?'#7ee0a1':'#9aa4ad',.8);if(!alert&&t>6.2){xmark(ctx,x-12+k*12,y-8,5);}}}
+     if(t>6.1)hitFlash(ctx,x,y,t-6.1-bi*.05);});
+   if(t>3)mtag(ctx,24,166,'BOMBERS AIRBORNE','#7ee0a1');
+   SB.subs.forEach(([x,y],i)=>{subG(ctx,x+Math.sin(t*.3+i)*4,y,'#69d2ff',.9);ctx.strokeStyle='rgba(105,210,255,.35)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.ellipse(x,y,22,9,0,0,7);ctx.stroke();ctx.setLineDash([]);});
+   mtag(ctx,62,258,'SSBN · AT SEA','#69d2ff','center');
+   drawCmd(ctx,false,t);
+   if(t>7.4){ctx.fillStyle='rgba(2,6,10,.8)';ctx.fillRect(570,470,410,74);ctx.strokeStyle='#7ee0a1';ctx.strokeRect(570,470,410,74);
+     mtag(ctx,584,488,'SURVIVING SIDE B FORCES','#7ee0a1');mtag(ctx,584,508,'3 of 3 missile submarines at sea','#e8eef5');mtag(ctx,584,526,'4 of 6 bombers airborne · 2 of 20 silos','#e8eef5');}
+   if(t>9){const srcs=SB.subs.concat(SURV.map(i=>SB.silos[i]));srcs.forEach((a,j)=>{const b=SA.silos[(j*5)%SA.silos.length],p=(t-9-j*.15)/4;arc(ctx,a,b,p,'rgba(105,210,255,.8)',1.4,180);if(p>=1){xmark(ctx,b[0],b[1],5);}});
+     if(t>11){mtag(ctx,500,40,'ASSURED RETALIATION',"#ffb24a",'center',18);mtag(ctx,500,62,'A first strike cannot disarm a survivable triad','rgba(214,230,246,.85)','center');}}
+  }},
+ decap:{dur:15,
+  phases:[{t:0,name:'Peacetime',text:'Side B\'s national leadership sits at the top of its command network. Side A bets that cutting off the "head" will paralyze the "body."'},
+   {t:.6,name:'Decapitation strike',text:'Side A fires a few missiles at the command center, some from a submarine close to the coast to minimize warning time.'},
+   {t:1.4,name:'Backups launch',text:'On warning, an airborne command post and a submarine-relay aircraft take off. Command systems are built with redundant paths precisely because decapitation is feared.'},
+   {t:3.4,name:'Command center destroyed',text:'The national command center is hit. Under pre-planned succession, authority passes to a designated successor, and the airborne post re-establishes contact with forces.'},
+   {t:5,name:'Orders still reach forces',text:'Relay aircraft and backup links carry authenticated orders to submarines and silos. The "body" is still fully capable.'},
+   {t:6.5,name:'Retaliation',text:'Side B retaliates, now including Side A\'s own leadership. Decapitation tends to fail, and it pushes rivals toward automatic or pre-delegated launch rules, as North Korea has adopted. That makes the whole world less stable.'}],
+  cues:[{t:.6,sfx:'ignite',who:'SIDE A',say:'Strike on command center.'},{t:1.4,sfx:'klaxon',who:'SIDE B · WARNING',say:'Short warning. Launch airborne command post.'},{t:3.4,sfx:'boom',who:'SIDE B · AIRBORNE POST',say:'Command center lost. Successor authority assumed.'},{t:5,sfx:'chirp',who:'SIDE B · AIRBORNE POST',say:'Orders relayed to submarines.'},{t:6.5,sfx:'ignite',who:'SIDE B · COMMAND',say:'Retaliation under way.'}],
+  draw(ctx,t){const alarm=t>1.4&&t<6.5?1:0;stratBG(ctx,t,alarm);
+   const aSub=[250,548];subG(ctx,aSub[0],aSub[1],'#ff7a62',t<.6?.25:.9);if(t>.4&&t<3)mtag(ctx,aSub[0],aSub[1]+14,'SIDE A SUB, CLOSE IN','#ff7a62','center');
+   [[aSub,.6,2.7],[SA.launch[0],.6,2.8],[SA.launch[3],.7,2.7]].forEach(([a,t0,d])=>{if(t<t0+d+.2)arc(ctx,a,SB.cmd,(t-t0)/d,'rgba(255,122,98,.7)',1.2,a===aSub?60:160);});
+   drawSilosB(ctx,()=>null,t);
+   SB.bases.forEach(([x,y])=>{ctx.fillStyle='#55606a';ctx.fillRect(x-24,y-2,48,4);});
+   const post=t>1.6?[Math.max(110,SB.bases[0][0]-(t-1.6)*25),Math.max(300,SB.bases[0][1]-(t-1.6)*40)]:[SB.bases[0][0],SB.bases[0][1]-8];
+   const taca=t>1.8?[Math.min(560,SB.bases[1][0]+(t-1.8)*28),Math.max(440,SB.bases[1][1]-(t-1.8)*20)]:[SB.bases[1][0],SB.bases[1][1]-8];
+   planeG(ctx,post[0],post[1],'#ffb24a',1.2);planeG(ctx,taca[0],taca[1],'#b07cff',1.1);
+   mtag(ctx,post[0],post[1]-16,'AIRBORNE COMMAND POST','#ffb24a','center');mtag(ctx,taca[0],taca[1]+16,'SUB-RELAY AIRCRAFT','#b07cff','center');
+   SB.subs.forEach(([x,y],i)=>subG(ctx,x+Math.sin(t*.3+i)*4,y,'#69d2ff',.9));
+   const dead=t>=3.4;drawCmd(ctx,dead,t);if(dead){hitFlash(ctx,SB.cmd[0],SB.cmd[1],t-3.4);xmark(ctx,SB.cmd[0],SB.cmd[1],9,Math.min(1,(t-3.4)*3));}
+   if(!dead){ctx.strokeStyle='rgba(105,210,255,.25)';ctx.lineWidth=1;SB.silos.filter((_,i)=>i%5===0).concat(SB.subs).forEach(p=>{ctx.beginPath();ctx.moveTo(SB.cmd[0],SB.cmd[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();});}
+   if(t>3.8){ctx.lineDashOffset=-t*30;ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(255,178,74,.8)';ctx.lineWidth=1.3;
+     [taca].concat(SB.silos.filter((_,i)=>i%5===0)).forEach(p=>{ctx.beginPath();ctx.moveTo(post[0],post[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();});
+     ctx.strokeStyle='rgba(176,124,255,.85)';SB.subs.forEach(p=>{ctx.beginPath();ctx.moveTo(taca[0],taca[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();});ctx.setLineDash([]);ctx.lineDashOffset=0;
+     mtag(ctx,300,90,'AUTHORITY PASSED TO SUCCESSOR','#ffb24a');}
+   if(t>6.5){const srcs=SB.subs.concat([SB.silos[3],SB.silos[11]]);srcs.forEach((a,j)=>{const b=j===0?SA.cmd:SA.silos[(j*4)%SA.silos.length],p=(t-6.5-j*.15)/4;arc(ctx,a,b,p,'rgba(105,210,255,.8)',1.4,180);if(p>=1)xmark(ctx,b[0],b[1],5);});
+     if(t>9.5){mtag(ctx,500,40,'DECAPITATION FAILS',"#ffb24a",'center',18);mtag(ctx,500,62,'Redundant command means the response still comes, and the attacker\'s leaders become targets','rgba(214,230,246,.85)','center');}}
+  }}
+};
+class StrategySim extends SimBase{constructor(root){super(root,STRAT,`<button data-k="first" class="on"><b>Disarming first strike</b>Can a surprise attack stop retaliation?</button><button data-k="decap"><b>Decapitation attempt</b>Can killing leaders stop retaliation?</button>`,'Abstract simulation of a first strike and a decapitation attempt between two fictional sides');}}
+
+/* ---------- decision window ---------- */
+const LANES=['INCOMING','SENSORS','COMMAND','PRESIDENT','U.S. FORCES'],LY=[150,205,260,315,370],DX0=150,DX1=965,DMAX=32;
+const dX=m=>DX0+m/DMAX*(DX1-DX0);
+const MPS=30/40;
+function mkDec(o){o.phases=o.ev.filter(e=>e.ph).map(e=>({t:e.m/MPS,name:e.ph,text:e.cap}));
+  o.cues=o.ev.filter(e=>e.say||e.sfx).map(e=>({t:e.m/MPS+.01,sfx:e.sfx,who:e.who,say:e.say}));
+  o.tick=function(t0,t1){const a=Math.floor(t0*MPS),b=Math.floor(t1*MPS);if(b>a&&b<=o.end)SFX.tick();};
+  o.draw=function(ctx,t){decDraw(ctx,t,o);};return o;}
+function decDraw(ctx,t,o){const m=Math.min(o.end,t*MPS);
+  ctx.fillStyle='#03070d';ctx.fillRect(0,0,W,H);
+  const el=Math.floor(m*60),rem=Math.max(0,o.impact-m);
+  mtag(ctx,380,46,'ELAPSED SINCE LAUNCH','rgba(214,230,246,.55)');ctx.font='700 40px "IBM Plex Mono", monospace';ctx.fillStyle='#ffb24a';ctx.textAlign='left';ctx.fillText(fmtMS(el),380,88);
+  mtag(ctx,W-24,46,o.impact?'TIME TO IMPACT':'TIME TO IMPACT · UNVERIFIED','rgba(214,230,246,.55)','right');ctx.font='700 40px "IBM Plex Mono", monospace';ctx.textAlign='right';
+  ctx.fillStyle=o.impact?(rem<60/60*5&&Math.floor(t*3)%2?'#fff':'#ff5b4f'):'#8a95a3';ctx.fillText(o.impact?(rem>0?'T−'+fmtMS(rem*60):'IMPACT'):(m<o.clear?'T−??:??':'NO THREAT'),W-24,88);
+  LANES.forEach((n,i)=>{ctx.strokeStyle='#14202d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(DX0,LY[i]);ctx.lineTo(DX1,LY[i]);ctx.stroke();mtag(ctx,24,LY[i],n,'rgba(214,230,246,.6)');});
+  for(let k=0;k<=30;k+=5){const x=dX(k);ctx.strokeStyle='#14202d';ctx.beginPath();ctx.moveTo(x,130);ctx.lineTo(x,400);ctx.stroke();mtag(ctx,x,414,k+' MIN','#6f8296','center');}
+  if(o.win){const[a,b]=o.win;const x0=dX(a),x1=dX(Math.min(b,m));if(m>a){ctx.fillStyle='rgba(255,178,74,.09)';ctx.fillRect(x0,132,x1-x0,262);ctx.strokeStyle='rgba(255,178,74,.5)';ctx.setLineDash([3,4]);ctx.strokeRect(x0,132,dX(b)-x0,262);ctx.setLineDash([]);mtag(ctx,(x0+dX(b))/2,386,'DECISION WINDOW','#ffb24a','center');}}
+  for(const bar of o.bars){if(m<bar.a)continue;const x0=dX(bar.a),x1=dX(Math.min(bar.b,m));ctx.fillStyle=bar.col;ctx.globalAlpha=.85;ctx.fillRect(x0,LY[bar.l]+8,x1-x0,6);ctx.globalAlpha=1;mtag(ctx,x0+2,LY[bar.l]+22,bar.txt,bar.col);}
+  let last=null;for(const e of o.ev){if(m<e.m)continue;last=e;const x=dX(e.m),y=LY[e.l];ctx.fillStyle=e.col||'#dbe3ec';ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();}
+  // labels for last few events per lane
+  const shown={};for(const e of o.ev){if(m<e.m)continue;shown[e.l]=e;}
+  Object.values(shown).forEach(e=>{const x=dX(e.m),y=LY[e.l];const right=x<640;mtag(ctx,right?x+10:x-10,y-12,e.lbl,e===last?'#fff':'rgba(214,230,246,.7)',right?'left':'right');});
+  const px=dX(m);ctx.strokeStyle='#ffb24a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,128);ctx.lineTo(px,400);ctx.stroke();
+  if(o.final&&m>=o.end){ctx.fillStyle='rgba(2,6,10,.85)';ctx.fillRect(150,440,700,96);ctx.strokeStyle=o.final.col;ctx.strokeRect(150,440,700,96);
+    mtag(ctx,500,466,o.final.h,o.final.col,'center',17);o.final.l.forEach((ln,i)=>mtag(ctx,500,492+i*20,ln,'rgba(214,230,246,.9)','center'));}
+}
+const DEC={
+ luw:mkDec({impact:30,end:31,win:[3.5,12.5],ev:[
+  {m:0,l:0,lbl:'Adversary ICBMs launch',col:'#ff5b4f',ph:'Launch',cap:'Adversary ICBMs lift off. From this moment, the warheads are about 30 minutes from U.S. targets.'},
+  {m:.75,l:1,lbl:'Infrared satellites detect plumes',sfx:'klaxon',who:'SPACE WARNING',say:'Multiple launches detected.',ph:'Detection',cap:'Space-based infrared satellites see the hot booster plumes within the first minute or so.'},
+  {m:1.5,l:1,lbl:'Officers: under 2 min to evaluate',ph:'Assessment',cap:'Warning officers have under two minutes to evaluate the data and report it up the chain.'},
+  {m:2.5,l:4,lbl:'Alert bombers ordered airborne',col:'#7ee0a1',who:'COMMAND',say:'Alert bombers, launch.'},
+  {m:3.5,l:1,lbl:'Radars confirm: second sensor',who:'RADAR',say:'Radar confirms. Attack assessed as real.',ph:'Confirmation',cap:'Ground-based radars provide independent confirmation as the missiles rise over the horizon. Two different kinds of sensor agreeing is the standard for a credible warning.'},
+  {m:4.5,l:2,lbl:'Emergency conference convened',sfx:'chirp',who:'COMMAND',say:'Conference convened. Mister President on the line.',ph:'Conference',cap:'An emergency conference connects the President with the STRATCOM commander and senior advisors.'},
+  {m:6,l:3,lbl:'President briefed on options',ph:'Briefing',cap:'The President is briefed on the attack and on preplanned response options. Analysts estimate under 10 minutes to absorb this and decide.'},
+  {m:12,l:3,lbl:'Decision: launch under attack',col:'#ffb24a',sfx:'go',who:'COMMAND',say:'Decision received. Launch under attack.',ph:'Decision',cap:'The President orders a launch before the incoming warheads arrive, so U.S. ICBMs aren\'t destroyed in their silos. This option is called launch under attack.'},
+  {m:12.5,l:2,lbl:'Authenticated order transmitted'},
+  {m:14.5,l:4,lbl:'ICBMs fire ~2 min after order',col:'#ffb24a',sfx:'ignite'},
+  {m:27.5,l:4,lbl:'SLBMs within ~15 min of order',col:'#69d2ff'},
+  {m:30,l:0,lbl:'Warheads arrive: silos already empty',col:'#ff5b4f',sfx:'boom',ph:'Impact',cap:'The incoming warheads arrive. The decision was irreversible: launched missiles cannot be recalled. It was made in minutes, on sensor data alone.'}],
+  bars:[{l:0,a:0,b:30,col:'#ff5b4f',txt:'warheads in flight'},{l:4,a:2.5,b:32,col:'#7ee0a1',txt:''},{l:4,a:0,b:32,col:'#69d2ff',txt:''}],
+  final:{col:'#ff5b4f',h:'IRREVERSIBLE · DECIDED IN MINUTES',l:['Launch under attack protects the ICBMs, but leaves little time to check the warning.','Once missiles fly, they cannot be recalled.']}}),
+ ride:mkDec({impact:30,end:31,win:[3.5,12.5],ev:[
+  {m:0,l:0,lbl:'Adversary ICBMs launch',col:'#ff5b4f',ph:'Launch',cap:'Same attack, same 30-minute clock.'},
+  {m:.75,l:1,lbl:'Infrared satellites detect plumes',sfx:'klaxon',who:'SPACE WARNING',say:'Multiple launches detected.'},
+  {m:2.5,l:4,lbl:'Alert bombers airborne (recallable)',col:'#7ee0a1',who:'COMMAND',say:'Alert bombers, launch.'},
+  {m:3.5,l:1,lbl:'Radars confirm',who:'RADAR',say:'Radar confirms.'},
+  {m:4.5,l:2,lbl:'Emergency conference convened',sfx:'chirp',ph:'Conference',cap:'The conference convenes as before.'},
+  {m:12,l:3,lbl:'Decision: wait, verify, then respond',col:'#7ee0a1',who:'COMMAND',say:'Hold. Verify and assess.',ph:'Decision to wait',cap:'The President chooses not to launch on warning. CRS notes a President "could decide to delay the U.S. response." The bombers already airborne can be recalled if the warning proves false.'},
+  {m:12.5,l:4,lbl:'ICBMs held in silos',col:'#ffb24a'},
+  {m:30,l:0,lbl:'Warheads arrive: many silos lost',col:'#ff5b4f',sfx:'boom',ph:'Impact',cap:'The attack lands and many U.S. silos are destroyed. That is the cost of waiting.'},
+  {m:30.5,l:4,lbl:'Subs at sea + airborne bombers survive',col:'#69d2ff',who:'COMMAND',say:'Submarines and bombers report ready.',ph:'Retaliation still assured',cap:'Missile submarines at sea and the airborne bombers survive, so retaliation is still assured. The President gained time to verify, attribute and choose. This is the argument for "decide under attack."'}],
+  bars:[{l:0,a:0,b:30,col:'#ff5b4f',txt:'warheads in flight'},{l:4,a:12.5,b:30,col:'#ffb24a',txt:''},{l:4,a:0,b:32,col:'#69d2ff',txt:''}],
+  final:{col:'#7ee0a1',h:'TIME BOUGHT BY SURVIVABLE FORCES',l:['Because submarines and bombers survive, waiting doesn\'t forfeit retaliation.','It trades some silos for certainty and the chance to avoid a catastrophic mistake.']}}),
+ fa:mkDec({impact:0,end:8,clear:6,win:null,ev:[
+  {m:0,l:1,lbl:'Warning system shows apparent mass launch',col:'#ff5b4f',sfx:'klaxon',who:'SPACE WARNING',say:'Multiple launches detected.',ph:'Alarm',cap:'The warning system reports what looks like a mass missile launch. In reality, nothing has been fired.'},
+  {m:1.5,l:1,lbl:'Officers begin evaluating',ph:'Evaluation',cap:'Warning officers start checking the data against other sources.'},
+  {m:2.5,l:4,lbl:'Bombers readied (recallable)',col:'#7ee0a1'},
+  {m:3.5,l:1,lbl:'Radars see nothing: no confirmation',col:'#7ee0a1',who:'RADAR',say:'No radar confirmation.',ph:'No confirmation',cap:'Independent radars see no missiles. Without a second sensor confirming, the warning is in doubt.'},
+  {m:4.5,l:2,lbl:'Conference convened: warning in doubt',sfx:'chirp'},
+  {m:6,l:2,lbl:'Warning judged false: stand down',col:'#7ee0a1',sfx:'go',who:'COMMAND',say:'False alarm. Stand down.',ph:'Stand down',cap:'Officials judge it a false alarm and forces stand down. This has really happened, more than once (see below).'}],
+  bars:[{l:4,a:2.5,b:6.5,col:'#7ee0a1',txt:''}],
+  final:{col:'#7ee0a1',h:'FALSE ALARM · NO MISSILES WERE EVER LAUNCHED',l:['Had anyone launched on this warning, it would have started a nuclear war by mistake.','Short decision windows make this kind of error harder to catch.']}})
+};
+class DecisionWindow extends SimBase{
+  constructor(root){super(root,DEC,`<button data-k="luw" class="on"><b>Launch under attack</b>Decide before warheads land</button><button data-k="ride"><b>Wait and verify</b>Ride out, then respond</button><button data-k="fa"><b>False alarm</b>Warning with no missiles</button>`,'Animated timeline of a presidential nuclear decision under a 30-minute missile flight time');
+    this.sc=DEC[this.k];}
+  fmtT(t){return fmtMS(t*MPS*60);}
+}
+DEC.luw.dur=31/MPS;DEC.ride.dur=31.5/MPS;DEC.fa.dur=8/MPS;
+const players=[];
+document.querySelectorAll('.player').forEach(el=>players.push(new Player(el,el.dataset.scene==='slbm'?SLBM:ICBM)));
+document.querySelectorAll('.md').forEach(el=>players.push(new MultiDomain(el)));
+document.querySelectorAll('.bomber').forEach(el=>players.push(new BomberShow(el)));
+document.querySelectorAll('.tlx').forEach(el=>players.push(new Timeline(el)));
+document.querySelectorAll('.ssim').forEach(el=>players.push(new StrategySim(el)));
+document.querySelectorAll('.dwin').forEach(el=>players.push(new DecisionWindow(el)));
+initSentinelPanels();
+syncSound();
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;for(const p of players)p.frame(dt);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+if(document.fonts)document.fonts.ready.then(()=>players.forEach(p=>p.dirty=true));
+
+// nav highlight
+const links=[...document.querySelectorAll('.toc a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>
